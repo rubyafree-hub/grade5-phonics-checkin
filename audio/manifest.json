@@ -68,11 +68,11 @@
   },
   "PH:/k/": {
     "file": "57047262a06e.mp3",
-    "text": "carrier:book mode:coda_stop abs=0.440-0.545",
+    "text": "carrier:book mode:coda_stop abs=0.450-0.535",
     "type": "ph",
     "quality": {
-      "dur": 0.105,
-      "rms": 0.0878,
+      "dur": 0.085,
+      "rms": 0.0811,
       "peak": 0.65,
       "issues": []
     }
@@ -90,15 +90,13 @@
   },
   "PH:/r/": {
     "file": "7bb5948f6a08.mp3",
-    "text": "carrier:raw mode:glide abs=0.230-0.285",
+    "text": "carrier:rye mode:glide abs=0.210-0.265",
     "type": "ph",
     "quality": {
       "dur": 0.055,
-      "rms": 0.227,
+      "rms": 0.3073,
       "peak": 0.8,
-      "issues": [
-        "too short 0.055s"
-      ]
+      "issues": []
     }
   },
   "PH:/s/": {
@@ -191,11 +189,11 @@
   },
   "PH:/ɪŋ/": {
     "file": "d5e3db0541f7.mp3",
-    "text": "carrier:sing abs=0.340-0.640",
+    "text": "carrier:sing mode:unit abs=0.360-0.640",
     "type": "ph",
     "quality": {
-      "dur": 0.3,
-      "rms": 0.244,
+      "dur": 0.28,
+      "rms": 0.2414,
       "peak": 0.9,
       "issues": []
     }
@@ -665,22 +663,22 @@
   },
   "PH:/b/": {
     "file": "c48a4437a184.mp3",
-    "text": "carrier:rob mode:coda_stop abs=0.510-0.585",
+    "text": "carrier:rob mode:coda_stop abs=0.510-0.572",
     "type": "ph",
     "quality": {
-      "dur": 0.075,
-      "rms": 0.0582,
-      "peak": 0.65,
+      "dur": 0.062,
+      "rms": 0.0376,
+      "peak": 0.378,
       "issues": []
     }
   },
   "PH:/d/": {
     "file": "4058bab9609a.mp3",
-    "text": "carrier:had mode:coda_stop abs=0.550-0.640",
+    "text": "carrier:had mode:coda_stop abs=0.570-0.625",
     "type": "ph",
     "quality": {
-      "dur": 0.09,
-      "rms": 0.0804,
+      "dur": 0.049,
+      "rms": 0.083,
       "peak": 0.65,
       "issues": []
     }
@@ -731,12 +729,12 @@
   },
   "PH:/h/": {
     "file": "ea1ed91531aa.mp3",
-    "text": "carrier:hat mode:onset abs=0.220-0.300",
+    "text": "carrier:who mode:glide abs=0.210-0.265",
     "type": "ph",
     "quality": {
-      "dur": 0.08,
-      "rms": 0.0906,
-      "peak": 0.471,
+      "dur": 0.055,
+      "rms": 0.1286,
+      "peak": 0.55,
       "issues": []
     }
   },
@@ -753,23 +751,23 @@
   },
   "PH:/ks/": {
     "file": "c32cad4b7924.mp3",
-    "text": "carrier:box abs=0.520-0.760",
+    "text": "carrier:box mode:coda abs=0.545-0.760",
     "type": "ph",
     "quality": {
-      "dur": 0.24,
-      "rms": 0.0773,
-      "peak": 0.423,
+      "dur": 0.215,
+      "rms": 0.1046,
+      "peak": 0.564,
       "issues": []
     }
   },
   "PH:/l/": {
     "file": "21496d2db023.mp3",
-    "text": "carrier:bell mode:coda_sonorant abs=0.500-0.580",
+    "text": "carrier:light mode:glide abs=0.215-0.270",
     "type": "ph",
     "quality": {
-      "dur": 0.08,
-      "rms": 0.1511,
-      "peak": 0.364,
+      "dur": 0.055,
+      "rms": 0.3293,
+      "peak": 0.8,
       "issues": []
     }
   },
@@ -797,11 +795,11 @@
   },
   "PH:/t/": {
     "file": "d5936d070d0c.mp3",
-    "text": "carrier:what mode:coda_stop abs=0.500-0.600",
+    "text": "carrier:what mode:coda_stop abs=0.525-0.600",
     "type": "ph",
     "quality": {
-      "dur": 0.1,
-      "rms": 0.1245,
+      "dur": 0.075,
+      "rms": 0.1423,
       "peak": 0.65,
       "issues": []
     }
@@ -846,9 +844,9 @@
     "text": "carrier:sink mode:coda abs=0.500-0.580",
     "type": "ph",
     "quality": {
-      "dur": 0.208,
-      "rms": 0.1188,
-      "peak": 0.9,
+      "dur": 0.158,
+      "rms": 0.0819,
+      "peak": 0.5,
       "issues": []
     }
   },
@@ -909,11 +907,11 @@
   },
   "PH:/ɡ/": {
     "file": "ffbad1e4bc49.mp3",
-    "text": "carrier:bag mode:coda_stop abs=0.500-0.600",
+    "text": "carrier:bag mode:coda_stop abs=0.520-0.585",
     "type": "ph",
     "quality": {
-      "dur": 0.1,
-      "rms": 0.0518,
+      "dur": 0.065,
+      "rms": 0.0489,
       "peak": 0.65,
       "issues": []
     }

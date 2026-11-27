@@ -773,12 +773,12 @@
   },
   "PH:/m/": {
     "file": "af014a645f59.mp3",
-    "text": "carrier:ham mode:coda_sonorant abs=0.580-0.660",
+    "text": "carrier:moon mode:glide abs=0.190-0.245",
     "type": "ph",
     "quality": {
-      "dur": 0.08,
-      "rms": 0.1752,
-      "peak": 0.495,
+      "dur": 0.055,
+      "rms": 0.3187,
+      "peak": 0.8,
       "issues": []
     }
   },
@@ -947,6 +947,109 @@
       "rms": 0.11,
       "peak": 0.448,
       "issues": []
+    }
+  },
+  "PH:/kl/": {
+    "file": "6ee9d5bbbeb5.mp3",
+    "text": "carrier:clean mode:blend abs=0.200-0.275",
+    "type": "ph",
+    "quality": {
+      "dur": 0.075,
+      "rms": 0.1284,
+      "peak": 0.8,
+      "issues": []
+    }
+  },
+  "PH:/tr/": {
+    "file": "6d437914b876.mp3",
+    "text": "carrier:train mode:blend abs=0.210-0.315",
+    "type": "ph",
+    "quality": {
+      "dur": 0.105,
+      "rms": 0.1982,
+      "peak": 0.8,
+      "issues": []
+    }
+  },
+  "PH:/str/": {
+    "file": "8265b5892b9f.mp3",
+    "text": "carrier:strong mode:blend abs=0.200-0.425",
+    "type": "ph",
+    "quality": {
+      "dur": 0.225,
+      "rms": 0.1174,
+      "peak": 0.8,
+      "issues": []
+    }
+  },
+  "PH:/dr/": {
+    "file": "b6d7e20ff202.mp3",
+    "text": "carrier:drink mode:blend abs=0.195-0.235",
+    "type": "ph",
+    "quality": {
+      "dur": 0.04,
+      "rms": 0.2131,
+      "peak": 0.8,
+      "issues": [
+        "too short 0.040s"
+      ]
+    }
+  },
+  "PH:/sl/": {
+    "file": "2c65fbccb5bb.mp3",
+    "text": "carrier:sleep mode:blend abs=0.210-0.375",
+    "type": "ph",
+    "quality": {
+      "dur": 0.165,
+      "rms": 0.172,
+      "peak": 0.8,
+      "issues": []
+    }
+  },
+  "PH:/pl/": {
+    "file": "5208ee7503f3.mp3",
+    "text": "carrier:play mode:blend abs=0.215-0.285",
+    "type": "ph",
+    "quality": {
+      "dur": 0.07,
+      "rms": 0.134,
+      "peak": 0.8,
+      "issues": []
+    }
+  },
+  "PH:/st/": {
+    "file": "d5c3a4738bd3.mp3",
+    "text": "carrier:stay mode:blend abs=0.200-0.405",
+    "type": "ph",
+    "quality": {
+      "dur": 0.205,
+      "rms": 0.1505,
+      "peak": 0.8,
+      "issues": []
+    }
+  },
+  "PH:/fl/": {
+    "file": "869d232becff.mp3",
+    "text": "carrier:flower mode:blend abs=0.260-0.375",
+    "type": "ph",
+    "quality": {
+      "dur": 0.115,
+      "rms": 0.1774,
+      "peak": 0.8,
+      "issues": []
+    }
+  },
+  "PH:/br/": {
+    "file": "3f9595894de0.mp3",
+    "text": "carrier:bring mode:blend abs=0.230-0.258",
+    "type": "ph",
+    "quality": {
+      "dur": 0.028,
+      "rms": 0.0896,
+      "peak": 0.545,
+      "issues": [
+        "too short 0.028s"
+      ]
     }
   }
 }

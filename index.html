@@ -1,0 +1,3430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五年级上 · 字母组合拼读打卡（4周12次）</title>
+<style>
+:root{
+  --ink:#1f2733; --muted:#6b7684; --line:#e3e8ee; --bg:#f5f7fa; --card:#ffffff;
+  --blue:#2563eb; --blue-bg:#eff5ff; --green:#0f9d58; --green-bg:#e9f7ef;
+  --orange:#e8710a; --orange-bg:#fff3e6; --violet:#7c3aed; --violet-bg:#f3edff;
+  --red:#d93025; --amber:#f59e0b;
+  --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:23px;margin:0 0 4px;color:var(--ink)}
+h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+/* 顶部说明 */
+.hero{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;border:none}
+.hero h1{color:#fff}
+.hero .sub{color:#dbeafe}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);padding:4px 9px;border-radius:20px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+/* 控制条 */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.week-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.wtab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--muted)}
+.wtab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer;font-size:13px;color:var(--ink)}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.gr{background:var(--green);color:#fff;border-color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:4px 9px;font-size:12px}
+/* 进度总览 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.session{border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff;transition:.15s}
+.session:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(37,99,235,.08)}
+.session.done{background:var(--green-bg);border-color:#b7e4c7}
+.session .sh{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
+.session .sf{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{font-size:11px;padding:2px 8px;border-radius:20px;background:#eef1f5;color:var(--muted)}
+.pill.ok{background:#c9edd8;color:#0b7a43}
+.pill.part{background:#fef0c7;color:#96690a}
+/* 打卡详情 */
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.focus{background:var(--orange-bg);border:1px solid #ffd8a8;color:#9a4a00;border-radius:8px;padding:8px 12px;font-size:13px;margin:10px 0 4px}
+.step-badge{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;background:var(--blue);color:#fff;border-radius:50%;font-size:12px;margin-right:6px}
+/* 单词表 */
+.word{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.word:hover{border-color:#b9cef5}
+.wtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wname{font-size:19px;font-weight:700;letter-spacing:.3px}
+.ipa{color:var(--violet);font-family:"Times New Roman",serif;font-size:14px}
+.cn{color:var(--muted);font-size:13px}
+.tag{font-size:11px;color:var(--muted);background:#f0f2f5;padding:1px 7px;border-radius:10px}
+/* 音节示范 */
+.syll{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0 6px}
+.sy{display:inline-flex;flex-direction:column;align-items:center;min-width:56px;border:1px dashed #cbd5e1;border-radius:8px;padding:5px 9px;background:#fafcff}
+.sy .p{font-size:16px;font-weight:600;letter-spacing:.5px}
+.sy .ph{font-size:11px;color:var(--violet);font-family:"Times New Roman",serif}
+.sy .ph.clickable{cursor:pointer;padding:1px 4px;border-radius:4px;background:#f3eefe;border:1px solid #e3d8fb}
+.sy .ph.clickable:hover{background:#e9ddfb}
+.sy.hi{background:#fff0c2;border-color:#e8912a;box-shadow:0 0 0 2px #f6c064}
+.ph.hi{background:#ffe0a3!important;color:#8a4b00!important}
+.word.hi-word{box-shadow:0 0 0 2px #e8912a;border-radius:10px}
+.plus{color:var(--muted);font-size:15px}
+.blend{font-size:12px;color:var(--muted);margin-top:2px}
+.blend b{color:var(--ink)}
+/* 组合高亮配色 */
+.vw{background:var(--orange-bg);color:var(--orange);border-bottom:2px solid var(--orange);border-radius:3px;padding:0 2px;font-weight:700}
+.cw{background:var(--blue-bg);color:var(--blue);border-bottom:2px solid var(--blue);border-radius:3px;padding:0 2px;font-weight:700}
+body.nocolor .vw,body.nocolor .cw{background:none;border:none;color:inherit;font-weight:700}
+.wacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.mini{font-size:11px;color:var(--muted)}
+.rec-dot{display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.done-mark{color:var(--green);font-weight:600;font-size:12px}
+/* 拼写区 */
+.spell-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}
+.spell-row:last-child{border-bottom:none}
+.spell-row .hint{width:180px;font-size:13px}
+.spell-row input{border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:14px;width:150px;font-family:inherit}
+.spell-row input:focus{outline:none;border-color:var(--blue)}
+.spell-row.ok input{border-color:var(--green);background:var(--green-bg)}
+.spell-row.err input{border-color:var(--red);background:#fdecea}
+/* 段落 */
+.passage{background:#fbfcfe;border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:8px;padding:14px 16px;font-size:15px;line-height:2}
+.passage mark{background:#fff0c2;color:#7a4b00;border-radius:3px;padding:1px 3px}
+.src{font-size:12px;color:var(--muted);margin-top:8px}
+/* 底部完成条 */
+.finish{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px}
+.chk{font-size:13px;color:var(--muted)}
+.chk.ok{color:var(--green);font-weight:600}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1f2733;color:#fff;padding:10px 18px;border-radius:22px;font-size:13px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card hero">
+    <h1>字母组合拼读 · 4 周 12 次打卡</h1>
+    <p class="sub">沪教版英语五年级上册（2026 秋新版）｜ 看示范 → 跟我读 → 我会拼 → 段落朗读</p>
+    <div class="legend">
+      <span><i class="sw" style="background:#e8710a"></i>橙色 = 元音字母组合（ee / ea / ai / ay / oo / ou / ow…）</span>
+      <span><i class="sw" style="background:#2563eb"></i>蓝色 = 辅音字母组合（sh / ch / th / wh / ng / nk / ck…）</span>
+      <span>录音需 <b>http 方式</b>打开（见页面底部说明）</span>
+    </div>
+    <div style="margin-top:10px">
+      <button class="btn" onclick="testSound()" style="background:#1F4E79;color:#fff">🔊 测试声音（点我听 fish）</button>
+      <span class="note" style="margin-left:8px">发音已改为预录真人音频（不读字母名）。点单词里的 <b>音标</b> 可单独听该音；没声音请检查手机音量，并确认 audio 文件夹与网页在一起</span>
+    </div>
+  </div>
+
+  <div class="card bar">
+    <div class="week-tabs" id="weekTabs"></div>
+    <div>
+      <button class="btn sm" id="toggleColor">隐藏组合颜色（自测）</button>
+      <button class="btn sm" id="resetBtn">清空进度</button>
+    </div>
+  </div>
+
+  <div class="card" id="overview">
+    <h2>打卡总览 <span class="mini" id="ovStat"></span></h2>
+    <div class="grid" id="ovGrid"></div>
+  </div>
+
+  <div class="card hidden" id="detail">
+    <div class="detail-head">
+      <div>
+        <h2 id="dTitle"></h2>
+        <div class="sub" id="dSub"></div>
+      </div>
+      <button class="btn sm" id="backBtn">← 返回总览</button>
+    </div>
+    <div class="focus" id="dFocus"></div>
+
+    <div style="margin-top:16px">
+      <h2><span class="step-badge">1</span>看示范 · 听拼读</h2>
+      <p class="note">点每个词的 🔊「拼读示范」，会先逐个读出音素，再连读整词。橙色/蓝色部分是要一起读的字母组合。点音标可以单独听那个音。</p>
+      <div id="wordList"></div>
+    </div>
+
+    <div style="margin-top:20px">
+      <h2><span class="step-badge">2</span>跟我读 · 录音</h2>
+      <p class="note">在第 1 步每个词下面点 🎤 录音，读完点一次停止，可回放对比。要求：本课所有单词都录过音。</p>
+    </div>
+
+    <div style="margin-top:20px">
+      <h2><span class="step-badge">3</span>我会拼 · 拼写测试</h2>
+      <p class="note">看中文和音标（或点 🔊 听读音），在框里写出单词。拼错会提示首字母和长度，改对为止。</p>
+      <div id="spellList"></div>
+    </div>
+
+    <div style="margin-top:20px">
+      <h2><span class="step-badge">4</span>课本段落 · 朗读</h2>
+      <p class="note">段落来自本册教材原文，黄色高亮的正是本课练的组合词。先听示范，再自己录音朗读。</p>
+      <div class="passage" id="passageText"></div>
+      <div class="src" id="passageSrc"></div>
+      <div class="wacts">
+        <button class="btn" id="readPassage">🔊 听段落示范</button>
+        <button class="btn" id="recPassage">🎤 录我朗读</button>
+        <span id="passageRecState" class="mini"></span>
+      </div>
+    </div>
+
+    <div class="finish" style="margin-top:22px;border-top:1px solid var(--line);padding-top:16px">
+      <div class="chk" id="chkBox"></div>
+      <button class="btn pri" id="finishBtn" disabled>完成本次打卡 ✓</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>使用说明（给家长/老师）</h2>
+    <p class="note" style="font-size:13px">
+      <b>每天 1 次，每次约 15–20 分钟</b>：① 先让孩子看颜色、听拼读示范（重点是"组合要一起读"）；② 逐词跟读并录音，回放时对比；③ 遮住单词做拼写；④ 最后朗读课本段落。<br>
+      <b>为什么这样设计</b>：拼写老错，根源常是"没把字母组合当一个发音单位"。所以先建立"组合 → 一个音"的直觉，再落到拼写，最后放回课文语境。<br>
+      <b>录音环境</b>：录音只保存在这台手机/电脑里，不会上传到老师那边。请用浏览器打开（微信请点右上角「···」再选「在浏览器中打开」），并允许麦克风。需要 https 或本机 http://localhost 。电脑上可在本目录运行 <code>python -m http.server 8765</code>，再打开 <code>http://localhost:8765/拼读打卡.html</code>。直接双击文件也能看示范、做拼写，但无法录音。
+    </p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* 预生成音频映射（edge-tts en-GB-SoniaNeural）*/
+window.AUDIO_MANIFEST = {"W:sheep":"4e146e608bdd.mp3","W:fish":"f93c99de31f5.mp3","W:fishing":"452757a3dde9.mp3","W:chores":"2f9ac0a95ac1.mp3","W:chips":"c2157087eac0.mp3","W:catch":"ce8d284afdf3.mp3","W:watch":"eed6129564a6.mp3","W:rich":"0d299eb868b2.mp3","P:w1d1":"842dd1c343c6.mp3","PH:/f/":"5e121fa153a8.mp3","PH:/iː/":"2eb2f043bd6b.mp3","PH:/k/":"57047262a06e.mp3","PH:/p/":"b9ef199948d4.mp3","PH:/r/":"7bb5948f6a08.mp3","PH:/s/":"e79e1d9c9e2a.mp3","PH:/tʃ/":"a516a7f4dbb8.mp3","PH:/w/":"486251fc6f45.mp3","PH:/z/":"202cd27d496b.mp3","PH:/æ/":"378e2f457c4c.mp3","PH:/ɒ/":"3854446bccbd.mp3","PH:/ɔː/":"de010ef72a88.mp3","PH:/ɪ/":"a58ff87a5df4.mp3","PH:/ɪŋ/":"d5e3db0541f7.mp3","PH:/ʃ/":"cacffa7df0ba.mp3","W:think":"540e3616703a.mp3","W:thing":"d1ea3f5434c3.mp3","W:thank":"b0b16370c1b1.mp3","W:this":"06449a4f68a2.mp3","W:those":"7c08e6b450a6.mp3","W:what":"f472f27bc0ff.mp3","W:when":"113123fb5bb9.mp3","W:where":"df3301b971e6.mp3","W:why":"e5664f2e477b.mp3","W:king":"6a79daa08914.mp3","W:strong":"cb917609d5b9.mp3","W:jogging":"0bb50e8ef2a8.mp3","W:drink":"fc53affb0d9f.mp3","W:sock":"1dbde7eed4a2.mp3","W:back":"1774402d2122.mp3","W:chick":"c7688bac9972.mp3","W:see":"7efb0fffc1e4.mp3","W:sleep":"3908341b3e7f.mp3","W:weekend":"28b8bc7f93de.mp3","W:feel":"780b00589934.mp3","W:eat":"d014aa4eea7d.mp3","W:meal":"fc733e134a09.mp3","W:clean":"8eda2df75580.mp3","W:healthy":"42ff35c9dd48.mp3","W:rain":"fb7c9907fbff.mp3","W:train":"55b353c8c4a7.mp3","W:wait":"46c5ec960d5b.mp3","W:main":"7053beb1add9.mp3","W:play":"209cf1672689.mp3","W:stay":"fae057ba933c.mp3","W:day":"5a6442c9c763.mp3","W:away":"e9c89be5784c.mp3","W:food":"fa817e418282.mp3","W:moon":"26db76b71d34.mp3","W:look":"2bc9ea83ae9a.mp3","W:book":"da7680087ba2.mp3","W:house":"d59964300e9a.mp3","W:about":"f30fb4817cba.mp3","W:slow":"d3f7ba86d7e7.mp3","W:down":"5fde79f79121.mp3","W:flower":"2e7adb492ff6.mp3","W:car":"271735cb8f4b.mp3","W:hard":"645a2ca1e0dd.mp3","W:park":"f49b27df7612.mp3","W:for":"9a21e471b8a4.mp3","W:morning":"df2c07853083.mp3","W:north":"a31b7a338051.mp3","W:short":"981104aca650.mp3","W:more":"bad4c6322d32.mp3","W:her":"7705ae748dcb.mp3","W:bird":"e1ffbcaee2d3.mp3","W:girl":"a38ada8e08bf.mp3","W:nurse":"584760345449.mp3","W:hurt":"06d880082dba.mp3","W:turn":"9b61dc64537f.mp3","W:person":"affb3f8156e4.mp3","W:water":"e4b6d2228a0c.mp3","W:teacher":"163c0bcf4079.mp3","W:high":"b4bb41f2bc4e.mp3","W:night":"8aded88a8778.mp3","W:air":"61d5e59c9fdf.mp3","W:chair":"e6aa603ef5cd.mp3","W:near":"ddad4a99c5b8.mp3","W:hear":"a412eb2bc796.mp3","W:there":"af4ac7adfe5d.mp3","W:chicken":"b334232a569c.mp3","W:mountain":"dd9e5e945d16.mp3","W:natural":"a967368d1fb0.mp3","W:earth":"62c0f01fe543.mp3","W:celebrate":"3c6df39528a8.mp3","W:excited":"79f0d2f15515.mp3","W:relaxed":"a08610afbc8e.mp3","W:famous":"36710b61b5d7.mp3","W:together":"3958de1d187b.mp3","W:imagine":"53b2d09f714e.mp3","P:w1d2":"47009e405fd1.mp3","P:w1d3":"43d498dd2dac.mp3","P:w2d1":"6b1d18d110f4.mp3","P:w2d2":"50e4f12249f1.mp3","P:w2d3":"bf6b676dd879.mp3","P:w3d1":"fc07c7d9c13f.mp3","P:w3d2":"5dd07bd1a08a.mp3","P:w3d3":"a40e39a8c4a4.mp3","P:w4d1":"ab5cc9b9a06c.mp3","P:w4d2":"bf6d0526fb88.mp3","P:w4d3":"97267432ddfe.mp3","PH:/aɪ/":"77848e3ec189.mp3","PH:/aʊ/":"1231b192e7cd.mp3","PH:/b/":"c48a4437a184.mp3","PH:/d/":"4058bab9609a.mp3","PH:/dʒ/":"fdd4daef3ac1.mp3","PH:/e/":"51125a52bebc.mp3","PH:/eə/":"f23748bd56b6.mp3","PH:/eɪ/":"be477cd9fdda.mp3","PH:/h/":"ea1ed91531aa.mp3","PH:/i/":"f1ec654fba82.mp3","PH:/ks/":"c32cad4b7924.mp3","PH:/l/":"21496d2db023.mp3","PH:/m/":"af014a645f59.mp3","PH:/n/":"9fa77b1ac8fd.mp3","PH:/t/":"d5936d070d0c.mp3","PH:/uː/":"f71e50eb4408.mp3","PH:/ð/":"1ab6302629b7.mp3","PH:/ŋ/":"1b0e2eb35a7e.mp3","PH:/ŋk/":"ee5b4c7f8c85.mp3","PH:/ɑː/":"4133b9e0e132.mp3","PH:/ə/":"9a7a210286c0.mp3","PH:/əs/":"90f9214f04f0.mp3","PH:/əʊ/":"a7612aac85b8.mp3","PH:/ɜː/":"48f597a5a23d.mp3","PH:/ɡ/":"ffbad1e4bc49.mp3","PH:/ɪə/":"1b7b6e66f5c0.mp3","PH:/ʊ/":"03081fabf7ff.mp3","PH:/θ/":"62f0c1184d29.mp3"};
+
+</script>
+<script>
+/* ================= 数据：4 周 × 3 次 ================= */
+/* 每个词：w 单词 / ipa 音标 / cn 中文 / syl 分音节[[拼写,音标],...] / tip 组合提示 / u 来源单元 / cw 组合在拼写中的位置(用于高亮) */
+/* 高亮用标记：{v:...} 元音组合，{c:...} 辅音组合 —— 在渲染时转成 span */
+const DATA = [
+  {
+    "id": "w1d1",
+    "week": 1,
+    "day": 1,
+    "title": "第1次 · sh / ch",
+    "focus": "sh 读 /ʃ/（像\"嘘\"），ch 读 /tʃ/（像\"吃\"）——两个字母合起来只发一个音",
+    "words": [
+      {
+        "w": "sheep",
+        "ipa": "/ʃiːp/",
+        "cn": "绵羊",
+        "syl": [
+          [
+            "{c}sh{/c}",
+            "/ʃ/"
+          ],
+          [
+            "{v}ee{/v}",
+            "/iː/"
+          ],
+          [
+            "p",
+            "/p/"
+          ]
+        ],
+        "tip": "sh=/ʃ/  ee=/iː/",
+        "u": "拓展",
+        "hl": [
+          "sh",
+          "ee"
+        ]
+      },
+      {
+        "w": "fish",
+        "ipa": "/fɪʃ/",
+        "cn": "鱼",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}sh{/c}",
+            "/ʃ/"
+          ]
+        ],
+        "tip": "sh 在词尾也读 /ʃ/",
+        "u": "U3",
+        "hl": [
+          "sh"
+        ]
+      },
+      {
+        "w": "fishing",
+        "ipa": "/ˈfɪʃɪŋ/",
+        "cn": "钓鱼",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}sh{/c}",
+            "/ʃ/"
+          ],
+          [
+            "ing",
+            "/ɪŋ/"
+          ]
+        ],
+        "tip": "f + i + sh + ing（ing 作后缀，读 /ɪŋ/）",
+        "u": "U1",
+        "hl": [
+          "sh",
+          "ing"
+        ]
+      },
+      {
+        "w": "chores",
+        "ipa": "/tʃɔːz/",
+        "cn": "家务",
+        "syl": [
+          [
+            "{c}ch{/c}",
+            "/tʃ/"
+          ],
+          [
+            "{v}or{/v}",
+            "/ɔː/"
+          ],
+          [
+            "es",
+            "/z/"
+          ]
+        ],
+        "tip": "ch=/tʃ/  or=/ɔː/  es=/z/",
+        "u": "U1",
+        "hl": [
+          "ch",
+          "or"
+        ]
+      },
+      {
+        "w": "chips",
+        "ipa": "/tʃɪps/",
+        "cn": "炸薯条",
+        "syl": [
+          [
+            "{c}ch{/c}",
+            "/tʃ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "p",
+            "/p/"
+          ],
+          [
+            "s",
+            "/s/"
+          ]
+        ],
+        "tip": "ch + i + p + s",
+        "u": "U3",
+        "hl": [
+          "ch"
+        ]
+      },
+      {
+        "w": "catch",
+        "ipa": "/kætʃ/",
+        "cn": "抓住",
+        "syl": [
+          [
+            "c",
+            "/k/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "{c}tch{/c}",
+            "/tʃ/"
+          ]
+        ],
+        "tip": "tch 也读 /tʃ/",
+        "u": "U1",
+        "hl": [
+          "tch"
+        ]
+      },
+      {
+        "w": "watch",
+        "ipa": "/wɒtʃ/",
+        "cn": "观看",
+        "syl": [
+          [
+            "w",
+            "/w/"
+          ],
+          [
+            "a",
+            "/ɒ/"
+          ],
+          [
+            "{c}tch{/c}",
+            "/tʃ/"
+          ]
+        ],
+        "tip": "tch=/tʃ/",
+        "u": "U1",
+        "hl": [
+          "tch"
+        ]
+      },
+      {
+        "w": "rich",
+        "ipa": "/rɪtʃ/",
+        "cn": "富有的",
+        "syl": [
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}ch{/c}",
+            "/tʃ/"
+          ]
+        ],
+        "tip": "ch 在词尾读 /tʃ/",
+        "u": "拓展",
+        "hl": [
+          "ch"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U1 Explore / A busy Sunday（p.4, p.10）",
+      "text": "This weekend, I'm going to go fishing. I can't wait to catch more fish than my dad! Today is a busy day! We're all going to do chores. You're going to wash the dishes. I'm going to clean the windows."
+    }
+  },
+  {
+    "id": "w1d2",
+    "week": 1,
+    "day": 2,
+    "title": "第2次 · th / wh",
+    "focus": "th 有两种：清音 /θ/（think）和浊音 /ð/（this）；wh 多数读 /w/ (what / where)",
+    "words": [
+      {
+        "w": "think",
+        "ipa": "/θɪŋk/",
+        "cn": "认为",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}nk{/c}",
+            "/ŋk/"
+          ]
+        ],
+        "tip": "th 清音 /θ/，舌尖放齿间；nk=/ŋk/",
+        "u": "拓展",
+        "hl": [
+          "th"
+        ]
+      },
+      {
+        "w": "thing",
+        "ipa": "/θɪŋ/",
+        "cn": "东西",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}ng{/c}",
+            "/ŋ/"
+          ]
+        ],
+        "tip": "th=/θ/  ng=/ŋ/",
+        "u": "U5",
+        "hl": [
+          "th",
+          "ng"
+        ]
+      },
+      {
+        "w": "thank",
+        "ipa": "/θæŋk/",
+        "cn": "感谢",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "{c}nk{/c}",
+            "/ŋk/"
+          ]
+        ],
+        "tip": "th=/θ/  nk=/ŋk/",
+        "u": "拓展",
+        "hl": [
+          "th",
+          "nk"
+        ]
+      },
+      {
+        "w": "this",
+        "ipa": "/ðɪs/",
+        "cn": "这个",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/ð/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "s",
+            "/s/"
+          ]
+        ],
+        "tip": "th 浊音 /ð/，声带震动",
+        "u": "拓展",
+        "hl": [
+          "th"
+        ]
+      },
+      {
+        "w": "those",
+        "ipa": "/ðəʊz/",
+        "cn": "那些",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/ð/"
+          ],
+          [
+            "o",
+            "/əʊ/"
+          ],
+          [
+            "se",
+            "/z/"
+          ]
+        ],
+        "tip": "th=/ð/；o_e 读 /əʊ/；se=/z/",
+        "u": "U6",
+        "hl": [
+          "th"
+        ]
+      },
+      {
+        "w": "what",
+        "ipa": "/wɒt/",
+        "cn": "什么",
+        "syl": [
+          [
+            "{c}wh{/c}",
+            "/w/"
+          ],
+          [
+            "a",
+            "/ɒ/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "wh=/w/",
+        "u": "U1",
+        "hl": [
+          "wh"
+        ]
+      },
+      {
+        "w": "when",
+        "ipa": "/wen/",
+        "cn": "什么时候",
+        "syl": [
+          [
+            "{c}wh{/c}",
+            "/w/"
+          ],
+          [
+            "e",
+            "/e/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "wh=/w/",
+        "u": "拓展",
+        "hl": [
+          "wh"
+        ]
+      },
+      {
+        "w": "where",
+        "ipa": "/weə/",
+        "cn": "哪里",
+        "syl": [
+          [
+            "{c}wh{/c}",
+            "/w/"
+          ],
+          [
+            "{v}ere{/v}",
+            "/eə/"
+          ]
+        ],
+        "tip": "wh=/w/  ere=/eə/",
+        "u": "U4",
+        "hl": [
+          "wh",
+          "ere"
+        ]
+      },
+      {
+        "w": "why",
+        "ipa": "/waɪ/",
+        "cn": "为什么",
+        "syl": [
+          [
+            "{c}wh{/c}",
+            "/w/"
+          ],
+          [
+            "y",
+            "/aɪ/"
+          ]
+        ],
+        "tip": "wh=/w/  y=/aɪ/",
+        "u": "U6",
+        "hl": [
+          "wh"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U2 Explore / U4 Explore（p.6, p.40）",
+      "text": "How much water do you drink every day, Tingting? What food is healthy? Where shall we go for the holiday? When will we get there? I think this is a good thing."
+    }
+  },
+  {
+    "id": "w1d3",
+    "week": 1,
+    "day": 3,
+    "title": "第3次 · ng / nk / ck",
+    "focus": "ng 读后鼻音 /ŋ/，nk 读 /ŋk/，ck 读 /k/——词尾的常见组合",
+    "words": [
+      {
+        "w": "king",
+        "ipa": "/kɪŋ/",
+        "cn": "国王",
+        "syl": [
+          [
+            "k",
+            "/k/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}ng{/c}",
+            "/ŋ/"
+          ]
+        ],
+        "tip": "ng=/ŋ/ 后鼻音",
+        "u": "拓展",
+        "hl": [
+          "ng"
+        ]
+      },
+      {
+        "w": "thing",
+        "ipa": "/θɪŋ/",
+        "cn": "东西",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}ng{/c}",
+            "/ŋ/"
+          ]
+        ],
+        "tip": "th=/θ/  ng=/ŋ/",
+        "u": "U5",
+        "hl": [
+          "ng"
+        ]
+      },
+      {
+        "w": "strong",
+        "ipa": "/strɒŋ/",
+        "cn": "强壮的",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "o",
+            "/ɒ/"
+          ],
+          [
+            "{c}ng{/c}",
+            "/ŋ/"
+          ]
+        ],
+        "tip": "s + t + r + o + ng（ng=/ŋ/）",
+        "u": "U2",
+        "hl": [
+          "ng"
+        ]
+      },
+      {
+        "w": "jogging",
+        "ipa": "/ˈdʒɒɡɪŋ/",
+        "cn": "慢跑",
+        "syl": [
+          [
+            "j",
+            "/dʒ/"
+          ],
+          [
+            "o",
+            "/ɒ/"
+          ],
+          [
+            "gg",
+            "/ɡ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}ng{/c}",
+            "/ŋ/"
+          ]
+        ],
+        "tip": "j=/dʒ/；gg=/ɡ/；结尾 ng=/ŋ/",
+        "u": "U1",
+        "hl": [
+          "ng"
+        ]
+      },
+      {
+        "w": "drink",
+        "ipa": "/drɪŋk/",
+        "cn": "喝",
+        "syl": [
+          [
+            "d",
+            "/d/"
+          ],
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}nk{/c}",
+            "/ŋk/"
+          ]
+        ],
+        "tip": "d + r + i + nk（nk=/ŋk/）",
+        "u": "U2",
+        "hl": [
+          "nk"
+        ]
+      },
+      {
+        "w": "thank",
+        "ipa": "/θæŋk/",
+        "cn": "谢谢",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "{c}nk{/c}",
+            "/ŋk/"
+          ]
+        ],
+        "tip": "nk=/ŋk/",
+        "u": "拓展",
+        "hl": [
+          "nk"
+        ]
+      },
+      {
+        "w": "sock",
+        "ipa": "/sɒk/",
+        "cn": "袜子",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "o",
+            "/ɒ/"
+          ],
+          [
+            "{c}ck{/c}",
+            "/k/"
+          ]
+        ],
+        "tip": "ck=/k/",
+        "u": "U1",
+        "hl": [
+          "ck"
+        ]
+      },
+      {
+        "w": "back",
+        "ipa": "/bæk/",
+        "cn": "回；背",
+        "syl": [
+          [
+            "b",
+            "/b/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "{c}ck{/c}",
+            "/k/"
+          ]
+        ],
+        "tip": "ck=/k/",
+        "u": "拓展",
+        "hl": [
+          "ck"
+        ]
+      },
+      {
+        "w": "chick",
+        "ipa": "/tʃɪk/",
+        "cn": "小鸡",
+        "syl": [
+          [
+            "{c}ch{/c}",
+            "/tʃ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}ck{/c}",
+            "/k/"
+          ]
+        ],
+        "tip": "ch + i + ck 两个组合",
+        "u": "拓展",
+        "hl": [
+          "ch",
+          "ck"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U1 Explore / U2 Explore（p.4, p.6）",
+      "text": "I'm going to go jogging with my family. I'm strong and healthy. I drink a lot of water every day. Thank you! Look at my sock — it's a chick on it. A living thing can grow and change."
+    }
+  },
+  {
+    "id": "w2d1",
+    "week": 2,
+    "day": 1,
+    "title": "第4次 · ee / ea",
+    "focus": "ee 和 ea 常读长音 /iː/（see / eat）；ea 有时读 /e/（head）",
+    "words": [
+      {
+        "w": "see",
+        "ipa": "/siː/",
+        "cn": "看见",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "{v}ee{/v}",
+            "/iː/"
+          ]
+        ],
+        "tip": "ee=/iː/",
+        "u": "拓展",
+        "hl": [
+          "ee"
+        ]
+      },
+      {
+        "w": "sleep",
+        "ipa": "/sliːp/",
+        "cn": "睡觉",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}ee{/v}",
+            "/iː/"
+          ],
+          [
+            "p",
+            "/p/"
+          ]
+        ],
+        "tip": "s + l + ee + p",
+        "u": "U2",
+        "hl": [
+          "ee"
+        ]
+      },
+      {
+        "w": "weekend",
+        "ipa": "/ˈwiːkend/",
+        "cn": "周末",
+        "syl": [
+          [
+            "w",
+            "/w/"
+          ],
+          [
+            "{v}ee{/v}",
+            "/iː/"
+          ],
+          [
+            "k",
+            "/k/"
+          ],
+          [
+            "e",
+            "/e/"
+          ],
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "d",
+            "/d/"
+          ]
+        ],
+        "tip": "w + ee + k + e + n + d",
+        "u": "U1",
+        "hl": [
+          "ee"
+        ]
+      },
+      {
+        "w": "feel",
+        "ipa": "/fiːl/",
+        "cn": "感觉",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "{v}ee{/v}",
+            "/iː/"
+          ],
+          [
+            "l",
+            "/l/"
+          ]
+        ],
+        "tip": "ee=/iː/",
+        "u": "U8",
+        "hl": [
+          "ee"
+        ]
+      },
+      {
+        "w": "eat",
+        "ipa": "/iːt/",
+        "cn": "吃",
+        "syl": [
+          [
+            "{v}ea{/v}",
+            "/iː/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "ea=/iː/",
+        "u": "U2",
+        "hl": [
+          "ea"
+        ]
+      },
+      {
+        "w": "meal",
+        "ipa": "/miːl/",
+        "cn": "一餐",
+        "syl": [
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "{v}ea{/v}",
+            "/iː/"
+          ],
+          [
+            "l",
+            "/l/"
+          ]
+        ],
+        "tip": "ea=/iː/",
+        "u": "U7",
+        "hl": [
+          "ea"
+        ]
+      },
+      {
+        "w": "clean",
+        "ipa": "/kliːn/",
+        "cn": "打扫；干净的",
+        "syl": [
+          [
+            "c",
+            "/k/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}ea{/v}",
+            "/iː/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "c + l + ea + n",
+        "u": "U1",
+        "hl": [
+          "ea"
+        ]
+      },
+      {
+        "w": "healthy",
+        "ipa": "/ˈhelθi/",
+        "cn": "健康的",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ea{/v}",
+            "/e/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "y",
+            "/i/"
+          ]
+        ],
+        "tip": "ea 在此读 /e/（不读 /iː/）；th=/θ/；y=/i/",
+        "u": "U2",
+        "hl": [
+          "ea",
+          "th"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U1 Explore / U2 Explore / U7 Explore（p.4, p.6, p.76）",
+      "text": "This weekend, I'm going to clean the windows. We eat too much junk food! We must eat less. I feel healthy and strong. We'll have a big meal together."
+    }
+  },
+  {
+    "id": "w2d2",
+    "week": 2,
+    "day": 2,
+    "title": "第5次 · ai / ay",
+    "focus": "ai 和 ay 都读 /eɪ/。ai 多在词中，ay 多在词尾",
+    "words": [
+      {
+        "w": "rain",
+        "ipa": "/reɪn/",
+        "cn": "雨",
+        "syl": [
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "{v}ai{/v}",
+            "/eɪ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "ai=/eɪ/",
+        "u": "拓展",
+        "hl": [
+          "ai"
+        ]
+      },
+      {
+        "w": "train",
+        "ipa": "/treɪn/",
+        "cn": "火车",
+        "syl": [
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "{v}ai{/v}",
+            "/eɪ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "t + r + ai + n",
+        "u": "U4",
+        "hl": [
+          "ai"
+        ]
+      },
+      {
+        "w": "wait",
+        "ipa": "/weɪt/",
+        "cn": "等待",
+        "syl": [
+          [
+            "w",
+            "/w/"
+          ],
+          [
+            "{v}ai{/v}",
+            "/eɪ/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "ai=/eɪ/",
+        "u": "U4",
+        "hl": [
+          "ai"
+        ]
+      },
+      {
+        "w": "main",
+        "ipa": "/meɪn/",
+        "cn": "主要的",
+        "syl": [
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "{v}ai{/v}",
+            "/eɪ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "ai=/eɪ/",
+        "u": "U7",
+        "hl": [
+          "ai"
+        ]
+      },
+      {
+        "w": "play",
+        "ipa": "/pleɪ/",
+        "cn": "玩",
+        "syl": [
+          [
+            "p",
+            "/p/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}ay{/v}",
+            "/eɪ/"
+          ]
+        ],
+        "tip": "p + l + ay（ay=/eɪ/）",
+        "u": "U1",
+        "hl": [
+          "ay"
+        ]
+      },
+      {
+        "w": "stay",
+        "ipa": "/steɪ/",
+        "cn": "停留",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "{v}ay{/v}",
+            "/eɪ/"
+          ]
+        ],
+        "tip": "s + t + ay（ay=/eɪ/）",
+        "u": "U4",
+        "hl": [
+          "ay"
+        ]
+      },
+      {
+        "w": "day",
+        "ipa": "/deɪ/",
+        "cn": "白天",
+        "syl": [
+          [
+            "d",
+            "/d/"
+          ],
+          [
+            "{v}ay{/v}",
+            "/eɪ/"
+          ]
+        ],
+        "tip": "ay=/eɪ/",
+        "u": "拓展",
+        "hl": [
+          "ay"
+        ]
+      },
+      {
+        "w": "away",
+        "ipa": "/əˈweɪ/",
+        "cn": "离开",
+        "syl": [
+          [
+            "a",
+            "/ə/"
+          ],
+          [
+            "w",
+            "/w/"
+          ],
+          [
+            "{v}ay{/v}",
+            "/eɪ/"
+          ]
+        ],
+        "tip": "词首 a 弱读 /ə/；ay=/eɪ/",
+        "u": "拓展",
+        "hl": [
+          "ay"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U4 Explore / U1 Explore（p.40, p.4）",
+      "text": "How will we get there? We'll take the high-speed train. We'll stay in a cave house! It sounds great. I can't wait to go! I'm going to play with my friends."
+    }
+  },
+  {
+    "id": "w2d3",
+    "week": 2,
+    "day": 3,
+    "title": "第6次 · oo / ou / ow",
+    "focus": "oo 有长短两种 /uː/（food）和 /ʊ/（look）；ou / ow 常读 /aʊ/ 或 /əʊ/",
+    "words": [
+      {
+        "w": "food",
+        "ipa": "/fuːd/",
+        "cn": "食物",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "{v}oo{/v}",
+            "/uː/"
+          ],
+          [
+            "d",
+            "/d/"
+          ]
+        ],
+        "tip": "oo=/uː/",
+        "u": "U2",
+        "hl": [
+          "oo"
+        ]
+      },
+      {
+        "w": "moon",
+        "ipa": "/muːn/",
+        "cn": "月亮",
+        "syl": [
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "{v}oo{/v}",
+            "/uː/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "oo=/uː/",
+        "u": "拓展",
+        "hl": [
+          "oo"
+        ]
+      },
+      {
+        "w": "look",
+        "ipa": "/lʊk/",
+        "cn": "看",
+        "syl": [
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}oo{/v}",
+            "/ʊ/"
+          ],
+          [
+            "k",
+            "/k/"
+          ]
+        ],
+        "tip": "oo 在此读短音 /ʊ/",
+        "u": "U5",
+        "hl": [
+          "oo"
+        ]
+      },
+      {
+        "w": "book",
+        "ipa": "/bʊk/",
+        "cn": "书",
+        "syl": [
+          [
+            "b",
+            "/b/"
+          ],
+          [
+            "{v}oo{/v}",
+            "/ʊ/"
+          ],
+          [
+            "k",
+            "/k/"
+          ]
+        ],
+        "tip": "oo=/ʊ/",
+        "u": "拓展",
+        "hl": [
+          "oo"
+        ]
+      },
+      {
+        "w": "house",
+        "ipa": "/haʊs/",
+        "cn": "房子",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ou{/v}",
+            "/aʊ/"
+          ],
+          [
+            "se",
+            "/s/"
+          ]
+        ],
+        "tip": "ou=/aʊ/；se=/s/（e 不发音）",
+        "u": "U7",
+        "hl": [
+          "ou"
+        ]
+      },
+      {
+        "w": "about",
+        "ipa": "/əˈbaʊt/",
+        "cn": "关于",
+        "syl": [
+          [
+            "a",
+            "/ə/"
+          ],
+          [
+            "b",
+            "/b/"
+          ],
+          [
+            "{v}ou{/v}",
+            "/aʊ/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "词首 a 弱读 /ə/；ou=/aʊ/",
+        "u": "U2",
+        "hl": [
+          "ou"
+        ]
+      },
+      {
+        "w": "slow",
+        "ipa": "/sləʊ/",
+        "cn": "慢的",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}ow{/v}",
+            "/əʊ/"
+          ]
+        ],
+        "tip": "s + l + ow（ow 在此读 /əʊ/）",
+        "u": "U8",
+        "hl": [
+          "ow"
+        ]
+      },
+      {
+        "w": "down",
+        "ipa": "/daʊn/",
+        "cn": "向下",
+        "syl": [
+          [
+            "d",
+            "/d/"
+          ],
+          [
+            "{v}ow{/v}",
+            "/aʊ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "ow 在此读 /aʊ/",
+        "u": "拓展",
+        "hl": [
+          "ow"
+        ]
+      },
+      {
+        "w": "flower",
+        "ipa": "/ˈflaʊə/",
+        "cn": "花",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}ow{/v}",
+            "/aʊ/"
+          ],
+          [
+            "{v}er{/v}",
+            "/ə/"
+          ]
+        ],
+        "tip": "f + l + ow + er（ow=/aʊ/；词尾 er=/ə/）",
+        "u": "拓展",
+        "hl": [
+          "ow",
+          "er"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U2 Explore / U7 Explore / U8 Explore（p.6, p.76, p.88）",
+      "text": "How much water do you drink every day? Look at the house and the flowers. Slow music may make us feel relaxed. I want to tell you about my weekend."
+    }
+  },
+  {
+    "id": "w3d1",
+    "week": 3,
+    "day": 1,
+    "title": "第7次 · ar / or",
+    "focus": "ar 读 /ɑː/（car），or 读 /ɔː/（for）——后面跟 r，发音被\"拉长\"",
+    "words": [
+      {
+        "w": "car",
+        "ipa": "/kɑː/",
+        "cn": "汽车",
+        "syl": [
+          [
+            "c",
+            "/k/"
+          ],
+          [
+            "{v}ar{/v}",
+            "/ɑː/"
+          ]
+        ],
+        "tip": "ar=/ɑː/",
+        "u": "拓展",
+        "hl": [
+          "ar"
+        ]
+      },
+      {
+        "w": "hard",
+        "ipa": "/hɑːd/",
+        "cn": "难的；努力地",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ar{/v}",
+            "/ɑː/"
+          ],
+          [
+            "d",
+            "/d/"
+          ]
+        ],
+        "tip": "ar=/ɑː/",
+        "u": "U2",
+        "hl": [
+          "ar"
+        ]
+      },
+      {
+        "w": "park",
+        "ipa": "/pɑːk/",
+        "cn": "公园",
+        "syl": [
+          [
+            "p",
+            "/p/"
+          ],
+          [
+            "{v}ar{/v}",
+            "/ɑː/"
+          ],
+          [
+            "k",
+            "/k/"
+          ]
+        ],
+        "tip": "ar=/ɑː/",
+        "u": "拓展",
+        "hl": [
+          "ar"
+        ]
+      },
+      {
+        "w": "for",
+        "ipa": "/fɔː/",
+        "cn": "为了",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "{v}or{/v}",
+            "/ɔː/"
+          ]
+        ],
+        "tip": "or=/ɔː/",
+        "u": "拓展",
+        "hl": [
+          "or"
+        ]
+      },
+      {
+        "w": "morning",
+        "ipa": "/ˈmɔːnɪŋ/",
+        "cn": "早晨",
+        "syl": [
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "{v}or{/v}",
+            "/ɔː/"
+          ],
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "ing",
+            "/ɪŋ/"
+          ]
+        ],
+        "tip": "or=/ɔː/；ing=/ɪŋ/",
+        "u": "U1",
+        "hl": [
+          "or",
+          "ing"
+        ]
+      },
+      {
+        "w": "north",
+        "ipa": "/nɔːθ/",
+        "cn": "北",
+        "syl": [
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "{v}or{/v}",
+            "/ɔː/"
+          ],
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ]
+        ],
+        "tip": "or=/ɔː/  th=/θ/",
+        "u": "U3",
+        "hl": [
+          "or",
+          "th"
+        ]
+      },
+      {
+        "w": "short",
+        "ipa": "/ʃɔːt/",
+        "cn": "短的",
+        "syl": [
+          [
+            "{c}sh{/c}",
+            "/ʃ/"
+          ],
+          [
+            "{v}or{/v}",
+            "/ɔː/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "sh=/ʃ/  or=/ɔː/",
+        "u": "拓展",
+        "hl": [
+          "sh",
+          "or"
+        ]
+      },
+      {
+        "w": "more",
+        "ipa": "/mɔː/",
+        "cn": "更多的",
+        "syl": [
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "{v}or{/v}e",
+            "/ɔː/"
+          ]
+        ],
+        "tip": "or=/ɔː/（词尾 e 不发音）",
+        "u": "U1",
+        "hl": [
+          "or"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U3 Explore / U4 Explore（p.29, p.40）",
+      "text": "The UK is in the northwest of Europe. We must get up early on Sunday morning. I want to catch more fish than my dad. It is a short walk to the park."
+    }
+  },
+  {
+    "id": "w3d2",
+    "week": 3,
+    "day": 2,
+    "title": "第8次 · er / ir / ur",
+    "focus": "er / ir / ur 在重读音节常读 /ɜː/（her, bird, nurse），词尾 er 常读 /ə/",
+    "words": [
+      {
+        "w": "her",
+        "ipa": "/hɜː/",
+        "cn": "她的",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}er{/v}",
+            "/ɜː/"
+          ]
+        ],
+        "tip": "er=/ɜː/",
+        "u": "拓展",
+        "hl": [
+          "er"
+        ]
+      },
+      {
+        "w": "bird",
+        "ipa": "/bɜːd/",
+        "cn": "鸟",
+        "syl": [
+          [
+            "b",
+            "/b/"
+          ],
+          [
+            "{v}ir{/v}",
+            "/ɜː/"
+          ],
+          [
+            "d",
+            "/d/"
+          ]
+        ],
+        "tip": "ir=/ɜː/",
+        "u": "拓展",
+        "hl": [
+          "ir"
+        ]
+      },
+      {
+        "w": "girl",
+        "ipa": "/ɡɜːl/",
+        "cn": "女孩",
+        "syl": [
+          [
+            "g",
+            "/ɡ/"
+          ],
+          [
+            "{v}ir{/v}",
+            "/ɜː/"
+          ],
+          [
+            "l",
+            "/l/"
+          ]
+        ],
+        "tip": "ir=/ɜː/",
+        "u": "拓展",
+        "hl": [
+          "ir"
+        ]
+      },
+      {
+        "w": "nurse",
+        "ipa": "/nɜːs/",
+        "cn": "护士",
+        "syl": [
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "{v}ur{/v}",
+            "/ɜː/"
+          ],
+          [
+            "se",
+            "/s/"
+          ]
+        ],
+        "tip": "ur=/ɜː/；se=/s/（e 不发音）",
+        "u": "拓展",
+        "hl": [
+          "ur"
+        ]
+      },
+      {
+        "w": "hurt",
+        "ipa": "/hɜːt/",
+        "cn": "伤害",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ur{/v}",
+            "/ɜː/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "ur=/ɜː/",
+        "u": "U6",
+        "hl": [
+          "ur"
+        ]
+      },
+      {
+        "w": "turn",
+        "ipa": "/tɜːn/",
+        "cn": "转动",
+        "syl": [
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "{v}ur{/v}",
+            "/ɜː/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "ur=/ɜː/",
+        "u": "U6",
+        "hl": [
+          "ur"
+        ]
+      },
+      {
+        "w": "person",
+        "ipa": "/ˈpɜːsn/",
+        "cn": "人",
+        "syl": [
+          [
+            "p",
+            "/p/"
+          ],
+          [
+            "{v}er{/v}",
+            "/ɜː/"
+          ],
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "on",
+            "/n/"
+          ]
+        ],
+        "tip": "BrE /ˈpɜːsn/：er=/ɜː/，o 不发音",
+        "u": "U8",
+        "hl": [
+          "er"
+        ]
+      },
+      {
+        "w": "water",
+        "ipa": "/ˈwɔːtə/",
+        "cn": "水",
+        "syl": [
+          [
+            "w",
+            "/w/"
+          ],
+          [
+            "a",
+            "/ɔː/"
+          ],
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "{v}er{/v}",
+            "/ə/"
+          ]
+        ],
+        "tip": "wa 在此 a 读 /ɔː/；词尾 er=/ə/",
+        "u": "U2",
+        "hl": [
+          "er"
+        ]
+      },
+      {
+        "w": "teacher",
+        "ipa": "/ˈtiːtʃə/",
+        "cn": "老师",
+        "syl": [
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "{v}ea{/v}",
+            "/iː/"
+          ],
+          [
+            "{c}ch{/c}",
+            "/tʃ/"
+          ],
+          [
+            "{v}er{/v}",
+            "/ə/"
+          ]
+        ],
+        "tip": "t + ea + ch + er（ea=/iː/；ch=/tʃ/；词尾 er=/ə/）",
+        "u": "拓展",
+        "hl": [
+          "ea",
+          "ch",
+          "er"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U2 Explore / U6 Explore / U8 Explore（p.6, p.64, p.88）",
+      "text": "Drink a lot of water. Don't hurt the Earth. Turn off the light. One person can make a difference. The same music can make one person feel happy and another unhappy."
+    }
+  },
+  {
+    "id": "w3d3",
+    "week": 3,
+    "day": 3,
+    "title": "第9次 · igh / air / ear / ere",
+    "focus": "igh 读 /aɪ/（high）；air / ere 读 /eə/；ear 读 /ɪə/（near）",
+    "words": [
+      {
+        "w": "high",
+        "ipa": "/haɪ/",
+        "cn": "高的",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}igh{/v}",
+            "/aɪ/"
+          ]
+        ],
+        "tip": "igh=/aɪ/",
+        "u": "U4",
+        "hl": [
+          "igh"
+        ]
+      },
+      {
+        "w": "night",
+        "ipa": "/naɪt/",
+        "cn": "夜晚",
+        "syl": [
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "{v}igh{/v}",
+            "/aɪ/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "igh=/aɪ/",
+        "u": "拓展",
+        "hl": [
+          "igh"
+        ]
+      },
+      {
+        "w": "air",
+        "ipa": "/eə/",
+        "cn": "空气",
+        "syl": [
+          [
+            "{v}air{/v}",
+            "/eə/"
+          ]
+        ],
+        "tip": "air=/eə/",
+        "u": "U5",
+        "hl": [
+          "air"
+        ]
+      },
+      {
+        "w": "chair",
+        "ipa": "/tʃeə/",
+        "cn": "椅子",
+        "syl": [
+          [
+            "{c}ch{/c}",
+            "/tʃ/"
+          ],
+          [
+            "{v}air{/v}",
+            "/eə/"
+          ]
+        ],
+        "tip": "ch=/tʃ/  air=/eə/",
+        "u": "拓展",
+        "hl": [
+          "ch",
+          "air"
+        ]
+      },
+      {
+        "w": "near",
+        "ipa": "/nɪə/",
+        "cn": "附近",
+        "syl": [
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "{v}ear{/v}",
+            "/ɪə/"
+          ]
+        ],
+        "tip": "ear=/ɪə/",
+        "u": "U6",
+        "hl": [
+          "ear"
+        ]
+      },
+      {
+        "w": "hear",
+        "ipa": "/hɪə/",
+        "cn": "听见",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ear{/v}",
+            "/ɪə/"
+          ]
+        ],
+        "tip": "ear=/ɪə/",
+        "u": "拓展",
+        "hl": [
+          "ear"
+        ]
+      },
+      {
+        "w": "where",
+        "ipa": "/weə/",
+        "cn": "哪里",
+        "syl": [
+          [
+            "{c}wh{/c}",
+            "/w/"
+          ],
+          [
+            "{v}ere{/v}",
+            "/eə/"
+          ]
+        ],
+        "tip": "wh=/w/  ere=/eə/",
+        "u": "U4",
+        "hl": [
+          "wh",
+          "ere"
+        ]
+      },
+      {
+        "w": "there",
+        "ipa": "/ðeə/",
+        "cn": "那里",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/ð/"
+          ],
+          [
+            "{v}ere{/v}",
+            "/eə/"
+          ]
+        ],
+        "tip": "th=/ð/  ere=/eə/",
+        "u": "拓展",
+        "hl": [
+          "th",
+          "ere"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U5 Explore / U4 Explore（p.52, p.40）",
+      "text": "Living things need air, food and water. We will take the high-speed train. Where shall we go? The park is near my house. I can hear the birds at night."
+    }
+  },
+  {
+    "id": "w4d1",
+    "week": 4,
+    "day": 1,
+    "title": "第10次 · 辅音组合大复习",
+    "focus": "sh / ch / th / wh / ng / nk / ck 混合出现——看谁一眼认出组合",
+    "words": [
+      {
+        "w": "fish",
+        "ipa": "/fɪʃ/",
+        "cn": "鱼",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}sh{/c}",
+            "/ʃ/"
+          ]
+        ],
+        "tip": "sh 在词尾也读 /ʃ/",
+        "u": "U3",
+        "hl": [
+          "sh"
+        ]
+      },
+      {
+        "w": "chicken",
+        "ipa": "/ˈtʃɪkɪn/",
+        "cn": "鸡",
+        "syl": [
+          [
+            "{c}ch{/c}",
+            "/tʃ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}ck{/c}",
+            "/k/"
+          ],
+          [
+            "e",
+            "/ɪ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "ch + i + ck + e + n（e 弱读 /ɪ/）",
+        "u": "拓展",
+        "hl": [
+          "ch",
+          "ck"
+        ]
+      },
+      {
+        "w": "think",
+        "ipa": "/θɪŋk/",
+        "cn": "认为",
+        "syl": [
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "{c}nk{/c}",
+            "/ŋk/"
+          ]
+        ],
+        "tip": "th 清音 /θ/（舌尖放齿间）；nk=/ŋk/",
+        "u": "拓展",
+        "hl": [
+          "th",
+          "nk"
+        ]
+      },
+      {
+        "w": "where",
+        "ipa": "/weə/",
+        "cn": "哪里",
+        "syl": [
+          [
+            "{c}wh{/c}",
+            "/w/"
+          ],
+          [
+            "{v}ere{/v}",
+            "/eə/"
+          ]
+        ],
+        "tip": "wh=/w/  ere=/eə/",
+        "u": "U4",
+        "hl": [
+          "wh",
+          "ere"
+        ]
+      },
+      {
+        "w": "strong",
+        "ipa": "/strɒŋ/",
+        "cn": "强壮的",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "o",
+            "/ɒ/"
+          ],
+          [
+            "{c}ng{/c}",
+            "/ŋ/"
+          ]
+        ],
+        "tip": "s + t + r + o + ng（ng=/ŋ/）",
+        "u": "U2",
+        "hl": [
+          "ng"
+        ]
+      },
+      {
+        "w": "catch",
+        "ipa": "/kætʃ/",
+        "cn": "抓住",
+        "syl": [
+          [
+            "c",
+            "/k/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "{c}tch{/c}",
+            "/tʃ/"
+          ]
+        ],
+        "tip": "tch 也读 /tʃ/",
+        "u": "U1",
+        "hl": [
+          "tch"
+        ]
+      },
+      {
+        "w": "sock",
+        "ipa": "/sɒk/",
+        "cn": "袜子",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "o",
+            "/ɒ/"
+          ],
+          [
+            "{c}ck{/c}",
+            "/k/"
+          ]
+        ],
+        "tip": "ck=/k/",
+        "u": "U1",
+        "hl": [
+          "ck"
+        ]
+      },
+      {
+        "w": "healthy",
+        "ipa": "/ˈhelθi/",
+        "cn": "健康的",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ea{/v}",
+            "/e/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "y",
+            "/i/"
+          ]
+        ],
+        "tip": "ea 在此读 /e/（不读 /iː/）；th=/θ/；y=/i/",
+        "u": "U2",
+        "hl": [
+          "th",
+          "ea"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U1 / U2 / U4 综合（p.4, p.6, p.40）",
+      "text": "I think I'm strong and healthy. Where shall we go? We'll take the train. I can't wait to catch more fish! Don't forget your socks."
+    }
+  },
+  {
+    "id": "w4d2",
+    "week": 4,
+    "day": 2,
+    "title": "第11次 · 元音组合大复习",
+    "focus": "ee/ea/ai/ay/oo/ou/ow/ar/or/er/ir/ur 混合——先找组合，再读整词",
+    "words": [
+      {
+        "w": "weekend",
+        "ipa": "/ˈwiːkend/",
+        "cn": "周末",
+        "syl": [
+          [
+            "w",
+            "/w/"
+          ],
+          [
+            "{v}ee{/v}",
+            "/iː/"
+          ],
+          [
+            "k",
+            "/k/"
+          ],
+          [
+            "e",
+            "/e/"
+          ],
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "d",
+            "/d/"
+          ]
+        ],
+        "tip": "w + ee + k + e + n + d",
+        "u": "U1",
+        "hl": [
+          "ee"
+        ]
+      },
+      {
+        "w": "eat",
+        "ipa": "/iːt/",
+        "cn": "吃",
+        "syl": [
+          [
+            "{v}ea{/v}",
+            "/iː/"
+          ],
+          [
+            "t",
+            "/t/"
+          ]
+        ],
+        "tip": "ea=/iː/",
+        "u": "U2",
+        "hl": [
+          "ea"
+        ]
+      },
+      {
+        "w": "train",
+        "ipa": "/treɪn/",
+        "cn": "火车",
+        "syl": [
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "{v}ai{/v}",
+            "/eɪ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "t + r + ai + n",
+        "u": "U4",
+        "hl": [
+          "ai"
+        ]
+      },
+      {
+        "w": "play",
+        "ipa": "/pleɪ/",
+        "cn": "玩",
+        "syl": [
+          [
+            "p",
+            "/p/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}ay{/v}",
+            "/eɪ/"
+          ]
+        ],
+        "tip": "p + l + ay（ay=/eɪ/）",
+        "u": "U1",
+        "hl": [
+          "ay"
+        ]
+      },
+      {
+        "w": "food",
+        "ipa": "/fuːd/",
+        "cn": "食物",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "{v}oo{/v}",
+            "/uː/"
+          ],
+          [
+            "d",
+            "/d/"
+          ]
+        ],
+        "tip": "oo=/uː/",
+        "u": "U2",
+        "hl": [
+          "oo"
+        ]
+      },
+      {
+        "w": "house",
+        "ipa": "/haʊs/",
+        "cn": "房子",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ou{/v}",
+            "/aʊ/"
+          ],
+          [
+            "se",
+            "/s/"
+          ]
+        ],
+        "tip": "ou=/aʊ/；se=/s/（e 不发音）",
+        "u": "U7",
+        "hl": [
+          "ou"
+        ]
+      },
+      {
+        "w": "slow",
+        "ipa": "/sləʊ/",
+        "cn": "慢的",
+        "syl": [
+          [
+            "s",
+            "/s/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{v}ow{/v}",
+            "/əʊ/"
+          ]
+        ],
+        "tip": "s + l + ow（ow 在此读 /əʊ/）",
+        "u": "U8",
+        "hl": [
+          "ow"
+        ]
+      },
+      {
+        "w": "morning",
+        "ipa": "/ˈmɔːnɪŋ/",
+        "cn": "早晨",
+        "syl": [
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "{v}or{/v}",
+            "/ɔː/"
+          ],
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "ing",
+            "/ɪŋ/"
+          ]
+        ],
+        "tip": "or=/ɔː/；ing=/ɪŋ/",
+        "u": "U1",
+        "hl": [
+          "or"
+        ]
+      },
+      {
+        "w": "water",
+        "ipa": "/ˈwɔːtə/",
+        "cn": "水",
+        "syl": [
+          [
+            "w",
+            "/w/"
+          ],
+          [
+            "a",
+            "/ɔː/"
+          ],
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "{v}er{/v}",
+            "/ə/"
+          ]
+        ],
+        "tip": "wa 在此 a 读 /ɔː/；词尾 er=/ə/",
+        "u": "U2",
+        "hl": [
+          "er"
+        ]
+      },
+      {
+        "w": "high",
+        "ipa": "/haɪ/",
+        "cn": "高的",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}igh{/v}",
+            "/aɪ/"
+          ]
+        ],
+        "tip": "igh=/aɪ/",
+        "u": "U4",
+        "hl": [
+          "igh"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U1 / U2 / U4 / U8 综合（p.4, p.6, p.40, p.88）",
+      "text": "At the weekend, I eat healthy food and drink water. I play in the park in the morning. We will take the high-speed train. Some music is fast, and some is slow."
+    }
+  },
+  {
+    "id": "w4d3",
+    "week": 4,
+    "day": 3,
+    "title": "第12次 · 结业闯关",
+    "focus": "综合验收：全部组合混合 + 长段落朗读。目标：看到组合就能读，听到音就能拼",
+    "words": [
+      {
+        "w": "healthy",
+        "ipa": "/ˈhelθi/",
+        "cn": "健康的",
+        "syl": [
+          [
+            "h",
+            "/h/"
+          ],
+          [
+            "{v}ea{/v}",
+            "/e/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ],
+          [
+            "y",
+            "/i/"
+          ]
+        ],
+        "tip": "ea 在此读 /e/（不读 /iː/）；th=/θ/；y=/i/",
+        "u": "U2",
+        "hl": [
+          "ea",
+          "th"
+        ]
+      },
+      {
+        "w": "mountain",
+        "ipa": "/ˈmaʊntɪn/",
+        "cn": "山",
+        "syl": [
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "{v}ou{/v}",
+            "/aʊ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "{v}ai{/v}",
+            "/ɪ/"
+          ],
+          [
+            "n",
+            "/n/"
+          ]
+        ],
+        "tip": "ou=/aʊ/；ai 弱读 /ɪ/",
+        "u": "U4",
+        "hl": [
+          "ou",
+          "ai"
+        ]
+      },
+      {
+        "w": "natural",
+        "ipa": "/ˈnætʃrəl/",
+        "cn": "自然的",
+        "syl": [
+          [
+            "n",
+            "/n/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "tu",
+            "/tʃ/"
+          ],
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "a",
+            "/ə/"
+          ],
+          [
+            "l",
+            "/l/"
+          ]
+        ],
+        "tip": "tu 在此读 /tʃ/（t 受后面 u 影响）；ral=/rəl/",
+        "u": "U6",
+        "hl": [
+          "tu"
+        ]
+      },
+      {
+        "w": "earth",
+        "ipa": "/ɜːθ/",
+        "cn": "地球",
+        "syl": [
+          [
+            "{v}ear{/v}",
+            "/ɜː/"
+          ],
+          [
+            "{c}th{/c}",
+            "/θ/"
+          ]
+        ],
+        "tip": "ear 在 earth 读 /ɜː/（不读 /ɪə/）；th=/θ/",
+        "u": "U6",
+        "hl": [
+          "ear",
+          "th"
+        ]
+      },
+      {
+        "w": "celebrate",
+        "ipa": "/ˈselɪbreɪt/",
+        "cn": "庆祝",
+        "syl": [
+          [
+            "c",
+            "/s/"
+          ],
+          [
+            "e",
+            "/e/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "e",
+            "/ɪ/"
+          ],
+          [
+            "b",
+            "/b/"
+          ],
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "a",
+            "/eɪ/"
+          ],
+          [
+            "te",
+            "/t/"
+          ]
+        ],
+        "tip": "c 读 /s/；第二个 e 弱读 /ɪ/；a_e 读 /eɪ/（e 不发音）",
+        "u": "U7",
+        "hl": [
+          "a_e"
+        ]
+      },
+      {
+        "w": "excited",
+        "ipa": "/ɪkˈsaɪtɪd/",
+        "cn": "兴奋的",
+        "syl": [
+          [
+            "e",
+            "/ɪ/"
+          ],
+          [
+            "x",
+            "/k/"
+          ],
+          [
+            "c",
+            "/s/"
+          ],
+          [
+            "i",
+            "/aɪ/"
+          ],
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "e",
+            "/ɪ/"
+          ],
+          [
+            "d",
+            "/d/"
+          ]
+        ],
+        "tip": "x 在 c 前读 /k/，c 读 /s/；i_e 读 /aɪ/；ed=/ɪd/",
+        "u": "U8",
+        "hl": [
+          "i_e"
+        ]
+      },
+      {
+        "w": "relaxed",
+        "ipa": "/rɪˈlækst/",
+        "cn": "放松的",
+        "syl": [
+          [
+            "r",
+            "/r/"
+          ],
+          [
+            "e",
+            "/ɪ/"
+          ],
+          [
+            "l",
+            "/l/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "x",
+            "/ks/"
+          ],
+          [
+            "ed",
+            "/t/"
+          ]
+        ],
+        "tip": "x=/ks/；清辅音后 ed 读 /t/",
+        "u": "U8",
+        "hl": [
+          "ed"
+        ]
+      },
+      {
+        "w": "famous",
+        "ipa": "/ˈfeɪməs/",
+        "cn": "著名的",
+        "syl": [
+          [
+            "f",
+            "/f/"
+          ],
+          [
+            "a",
+            "/eɪ/"
+          ],
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "ous",
+            "/əs/"
+          ]
+        ],
+        "tip": "开音节 a 读 /eɪ/；后缀 ous=/əs/",
+        "u": "U4",
+        "hl": [
+          "a"
+        ]
+      },
+      {
+        "w": "together",
+        "ipa": "/təˈɡeðə/",
+        "cn": "一起",
+        "syl": [
+          [
+            "t",
+            "/t/"
+          ],
+          [
+            "o",
+            "/ə/"
+          ],
+          [
+            "g",
+            "/ɡ/"
+          ],
+          [
+            "e",
+            "/e/"
+          ],
+          [
+            "{c}th{/c}",
+            "/ð/"
+          ],
+          [
+            "{v}er{/v}",
+            "/ə/"
+          ]
+        ],
+        "tip": "t + o + g + e + th + er（th=/ð/；词尾 er=/ə/）",
+        "u": "U7",
+        "hl": [
+          "th",
+          "er"
+        ]
+      },
+      {
+        "w": "imagine",
+        "ipa": "/ɪˈmædʒɪn/",
+        "cn": "想象",
+        "syl": [
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "m",
+            "/m/"
+          ],
+          [
+            "a",
+            "/æ/"
+          ],
+          [
+            "g",
+            "/dʒ/"
+          ],
+          [
+            "i",
+            "/ɪ/"
+          ],
+          [
+            "ne",
+            "/n/"
+          ]
+        ],
+        "tip": "g 在 i 前读 /dʒ/；词尾 e 不发音",
+        "u": "U8",
+        "hl": [
+          "g"
+        ]
+      }
+    ],
+    "passage": {
+      "src": "教材 U6 Explore / U8 Explore（p.64, p.88）综合段落",
+      "text": "The Earth gives us important things. We call these things natural resources. We should take care of the Earth. We should recycle. Don't throw rubbish everywhere. People around the world enjoy music. Slow music may make us feel relaxed, and fast music may make us feel excited."
+    }
+  }
+];
+
+/* ================= 状态 ================= */
+const LS='phonics5a_progress_v1';
+let progress = load();
+let curWeek = 1;
+let viewing = null;
+let rec = null, recChunks=[], recKey='', recTimer=null, recStart=0;
+
+function load(){ try{ return JSON.parse(localStorage.getItem(LS)||'{}'); }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(progress)); }catch(e){} }
+function st(id){ if(!progress[id]) progress[id]={rec:[],spell:[],pass:false,done:false}; return progress[id]; }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ================= 渲染总览 ================= */
+function renderWeekTabs(){
+  const el=document.getElementById('weekTabs'); el.innerHTML='';
+  for(let w=1;w<=4;w++){
+    const b=document.createElement('button');
+    b.className='wtab'+(w===curWeek?' on':'');
+    b.textContent='第 '+w+' 周';
+    b.onclick=()=>{curWeek=w;renderWeekTabs();renderOverview();};
+    el.appendChild(b);
+  }
+}
+function renderOverview(){
+  const list=DATA.filter(d=>d.week===curWeek);
+  const grid=document.getElementById('ovGrid'); grid.innerHTML='';
+  list.forEach(d=>{
+    const s=st(d.id);
+    const nRec=s.rec.filter(Boolean).length, nSp=s.spell.filter(Boolean).length;
+    const total=d.words.length;
+    const all= nRec>=total && nSp>=total && s.pass;
+    const div=document.createElement('div');
+    div.className='session'+(all?' done':'');
+    let cls='pill',txt='未开始';
+    if(s.done){cls='pill ok';txt='已完成';}
+    else if(nRec>0||nSp>0){cls='pill part';txt='进行中';}
+    div.innerHTML='<div class="sh"><span>'+d.title+'</span><span class="'+cls+'">'+txt+'</span></div>'+
+      '<div class="sf">'+d.focus.slice(0,22)+'…</div>'+
+      '<div class="mini" style="margin-top:6px">跟读 '+nRec+'/'+total+' · 拼写 '+nSp+'/'+total+' · 段落 '+(s.pass?'✓':'—')+'</div>';
+    div.onclick=()=>openDetail(d.id);
+    grid.appendChild(div);
+  });
+  const done=DATA.filter(d=>st(d.id).done).length;
+  document.getElementById('ovStat').textContent='已完成 '+done+' / 12 次';
+}
+
+/* ================= 渲染详情 ================= */
+function mark(str){ return str.replace(/\{v\}(.*?)\{\/v\}/g,'<span class="vw">$1</span>').replace(/\{c\}(.*?)\{\/c\}/g,'<span class="cw">$1</span>'); }
+function openDetail(id){
+  viewing=DATA.find(d=>d.id===id); if(!viewing)return;
+  const d=viewing,s=st(id);
+  document.getElementById('overview').classList.add('hidden');
+  document.getElementById('detail').classList.remove('hidden');
+  document.getElementById('dTitle').textContent=d.title;
+  document.getElementById('dSub').textContent='第 '+d.week+' 周 · 第 '+d.day+' 次打卡';
+  document.getElementById('dFocus').textContent=d.focus;
+
+  // 单词列表
+  const wl=document.getElementById('wordList'); wl.innerHTML='';
+  d.words.forEach((w,i)=>{
+    const div=document.createElement('div'); div.className='word'; div.id='word-'+i;
+    let sylHtml=w.syl.map((sy,j)=> (j>0?'<span class="plus">+</span>':'')+
+      '<span class="sy"><span class="p">'+mark(sy[0])+'</span><span class="ph clickable" title="点我听这个音素" onclick="speakPhone(\''+sy[1]+'\',this)">'+(sy[1]||'')+'</span></span>').join('');
+    div.innerHTML=
+      '<div class="wtop"><span class="wname">'+w.w+'</span><span class="ipa">'+w.ipa+'</span><span class="cn">'+w.cn+'</span><span class="tag">'+w.u+'</span></div>'+
+      '<div class="syll">'+sylHtml+'</div>'+
+      '<div class="blend"><b>组合提示：</b>'+w.tip+'　→　连读：<b>'+w.w+'</b></div>'+
+      '<div class="wacts">'+
+        '<button class="btn sm" onclick="speakWord(\''+i+'\')">🔊 拼读示范</button>'+
+        '<button class="btn sm" id="recW'+i+'" onclick="toggleRec(\'w'+i+'\',\''+w.w+'\')">🎤 跟我读</button>'+
+        '<button class="btn sm hidden" id="playW'+i+'" onclick="playClip(\'w'+i+'\')">▶ 回放我的</button>'+
+        '<span class="mini" id="recStateW'+i+'">'+(s.rec[i]?'<span class="done-mark">✓ 已录音</span>':'')+'</span>'+
+      '</div>';
+    wl.appendChild(div);
+    if(s.rec[i]) document.getElementById('playW'+i).classList.remove('hidden');
+  });
+
+  // 拼写列表
+  const sl=document.getElementById('spellList'); sl.innerHTML='';
+  d.words.forEach((w,i)=>{
+    const row=document.createElement('div'); row.className='spell-row'+(s.spell[i]?' ok':''); row.id='spell-'+i;
+    row.innerHTML='<div class="hint"><b>'+w.cn+'</b> <span class="ipa" style="font-size:12px">'+w.ipa+'</span></div>'+
+      '<button class="btn sm" onclick="speakWord(\''+i+'\')">🔊</button>'+
+      '<input type="text" id="spIn'+i+'" placeholder="写出单词" autocomplete="off" '+(s.spell[i]?'value="'+w.w+'" disabled':'')+'>'+
+      '<button class="btn sm" id="spBtn'+i+'" onclick="checkSpell('+i+')" '+(s.spell[i]?'disabled':'')+'>检查</button>'+
+      '<span class="mini" id="spMsg'+i+'">'+(s.spell[i]?'<span class="done-mark">✓ 正确</span>':'')+'</span>';
+    sl.appendChild(row);
+  });
+
+  // 段落
+  let pt=d.passage.text;
+  d.words.forEach(w=>{ pt=pt.replace(new RegExp('\\b'+w.w+'\\b','gi'), m=>'<mark>'+m+'</mark>'); });
+  document.getElementById('passageText').innerHTML=pt;
+  document.getElementById('passageSrc').innerHTML='—— '+d.passage.src;
+  document.getElementById('passageRecState').innerHTML=s.pass?'<span class="done-mark">✓ 已朗读</span>':'';
+  document.getElementById('recPassage').textContent=s.pass?'🎤 重新朗读':'🎤 录我朗读';
+  document.getElementById('playPass').classList.toggle('hidden', !s.pass);
+
+  updateFinish();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= 朗读（预生成真人音频，音标发音/整词/课文） =================
+   不再依赖浏览器 Web Speech：TTS 会把 sh/ee 读成字母名，手机还可能被拦截静音。
+   这里播放预先用微软神经语音 en-GB 生成的 mp3，点音标即听到该音素的准确发音。 */
+let AUDIO = (window.AUDIO_MANIFEST||{});
+let curAudio=null;
+let playSeq=0;
+/* 发布平台要求每个资源请求都带 sharecode，否则返回"链接不完整"。从当前地址读取并附加。 */
+let SHARE_CODE='';
+try{ SHARE_CODE=new URLSearchParams(location.search).get('sharecode')||''; }catch(e){}
+
+function stopAudio(){ if(curAudio){ try{curAudio.pause(); curAudio.removeAttribute("src");}catch(e){} curAudio=null; } }
+function audioUrl(key){
+  const f=AUDIO[key];
+  if(!f)return null;
+  let u='audio/'+f;
+  if(SHARE_CODE)u+='?sharecode='+encodeURIComponent(SHARE_CODE);
+  return u;
+}
+function playAudio(key, onEnd, onErr, rate){
+  const url=audioUrl(key);
+  if(!url){ if(onErr)onErr(); return null; }
+  stopAudio();
+  const a=new Audio(url); curAudio=a;
+  if(rate)a.playbackRate=rate;
+  try{ a.setAttribute('playsinline',''); a.playsInline=true; }catch(e){}
+  if(onEnd)a.onended=onEnd;
+  if(onErr)a.onerror=onErr;
+  const pr=a.play();
+  if(pr&&pr.catch)pr.catch(()=>{ if(onErr)onErr(); });
+  return a;
+}
+
+/* 点单个音标：只播放该音素的独立音频，不高亮后改放整词。 */
+function speakPhone(ph, el){
+  if(!ph)return;
+  const syEl=el && el.closest ? el.closest('.sy') : null;
+  document.querySelectorAll('.sy.hi,.ph.hi').forEach(e=>e.classList.remove('hi'));
+  if(syEl){ syEl.classList.add('hi'); const p=syEl.querySelector('.ph'); if(p)p.classList.add('hi'); }
+  const seq=++playSeq;
+  playAudio('PH:'+ph, ()=>{
+    if(seq!==playSeq)return;
+    setTimeout(()=>document.querySelectorAll('.sy.hi,.ph.hi').forEach(e=>e.classList.remove('hi')),200);
+  }, ()=>toast('这个音素的音频还没有准备好'));
+}
+
+/* 拼读示范：按音素逐个播放并高亮对应字母+音标，再连读整词。 */
+function speakWord(i){
+  const w=viewing.words[i];
+  const syEls=[...document.querySelectorAll('#word-'+i+' .sy')];
+  const units=[];
+  w.syl.forEach((sy,j)=>{ if(sy[1]) units.push({ph:sy[1], el:syEls[j]||null}); });
+  document.querySelectorAll('.sy.hi,.ph.hi').forEach(e=>e.classList.remove('hi'));
+  const seq=++playSeq;
+  const gap=160;
+  const playAt=k=>{
+    if(seq!==playSeq)return;
+    if(k<units.length){
+      document.querySelectorAll('.sy.hi,.ph.hi').forEach(e=>e.classList.remove('hi'));
+      const el=units[k].el;
+      if(el){ el.classList.add('hi'); const p=el.querySelector('.ph'); if(p)p.classList.add('hi'); }
+      playAudio('PH:'+units[k].ph, ()=>setTimeout(()=>playAt(k+1), gap), ()=>{
+        toast('音素音频未就绪：'+units[k].ph);
+        setTimeout(()=>playAt(k+1), gap);
+      });
+    }else{
+      document.querySelectorAll('.sy.hi,.ph.hi').forEach(e=>e.classList.remove('hi'));
+      const wordEl=document.getElementById('word-'+i);
+      if(wordEl)wordEl.classList.add('hi-word');
+      playAudio('W:'+w.w, ()=>{
+        if(wordEl)wordEl.classList.remove('hi-word');
+      }, ()=>{ if(wordEl)wordEl.classList.remove('hi-word'); toast('整词音频未就绪'); }, 0.92);
+    }
+  };
+  playAt(0);
+}
+function readPassage(){
+  playAudio('P:'+viewing.id, null, ()=>toast('课文音频未就绪'));
+}
+/* 顶部“测试声音”：先听 f-i-sh 三个音素，再听 fish 整词 */
+function testSound(){
+  const seq=++playSeq;
+  const chain=['PH:/f/','PH:/ɪ/','PH:/ʃ/','W:fish'];
+  toast('正在播放 fish 的拼读示范…');
+  const playAt=k=>{
+    if(seq!==playSeq)return;
+    if(k>=chain.length){ toast('听到 f-i-sh、再听到 fish，就说明音频正常 ✓'); return; }
+    playAudio(chain[k], ()=>setTimeout(()=>playAt(k+1),150),
+      ()=>toast('音频未加载：请确认 audio 文件夹与网页在同一目录'));
+  };
+  playAt(0);
+}
+
+/* ================= 录音（MediaRecorder + IndexedDB） ================= */
+const DB='phonics5a_audio';
+function openDB(){ return new Promise(res=>{
+  const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>{ try{r.result.createObjectStore('clips');}catch(e){} };
+  r.onsuccess=()=>res(r.result); r.onerror=()=>res(null);
+}); }
+async function saveClip(fullKey,blob){ const db=await openDB(); if(!db)return false;
+  return new Promise(res=>{ const tx=db.transaction('clips','readwrite'); tx.objectStore('clips').put(blob,fullKey); tx.oncomplete=()=>res(true); tx.onerror=()=>res(false); });
+}
+async function getClip(fullKey){ const db=await openDB(); if(!db)return null;
+  return new Promise(res=>{ const tx=db.transaction('clips','readonly'); const q=tx.objectStore('clips').get(fullKey); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); });
+}
+/* 录音键必须带课时 id，避免第 2 课覆盖第 1 课。UI 仍用短键 w0 / pass。 */
+function storeKey(short){
+  const id=(viewing&&viewing.id)||'w1d1';
+  return id+'_'+short;
+}
+function recMsgCannot(){
+  return '现在不能录音。请用手机或电脑的浏览器打开（微信请点右上角「···」再选「在浏览器中打开」），允许使用麦克风，并用 https 打开。';
+}
+function recMsgFail(e){
+  const name=(e&&e.name)||'';
+  if(name==='NotAllowedError'||name==='PermissionDeniedError')
+    return '还没有麦克风权限。请在浏览器设置里允许麦克风，再点一次「跟我读」。微信请先「在浏览器中打开」。';
+  if(name==='NotFoundError'||name==='DevicesNotFoundError')
+    return '没有找到麦克风，请检查设备后再试。';
+  if(name==='NotSecureError'||name==='SecurityError')
+    return '当前页面不是安全链接，浏览器不允许录音。请用 https 打开，或让老师用网页链接发给你。微信请点「在浏览器中打开」。';
+  return '麦克风还不能用'+(name?('（'+name+'）'):'')+'。请用浏览器打开并允许麦克风。微信请点「在浏览器中打开」。';
+}
+function canRec(){ return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder); }
+function pickMime(){
+  if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';
+  const list=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm','audio/ogg'];
+  return list.find(m=>{ try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;} })||'';
+}
+async function toggleRec(short,label){
+  if(rec){ stopRec(); return; }
+  if(!canRec()){ toast(recMsgCannot()); return; }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime=pickMime();
+    rec = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream);
+    const usedMime=rec.mimeType||mime||'audio/mp4';
+    recKey=short; recChunks=[];
+    rec.ondataavailable=e=>{ if(e.data&&e.data.size)recChunks.push(e.data); };
+    rec.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      clearInterval(recTimer);
+      const type=usedMime||'audio/mp4';
+      if(!recChunks.length){ toast('没有录到声音，请再按一次「跟我读」，录完再点停止'); restoreRecBtn(short); return; }
+      const blob=new Blob(recChunks,{type:type});
+      if(!blob.size){ toast('没有录到声音，请再按一次「跟我读」，录完再点停止'); restoreRecBtn(short); return; }
+      const ok=await saveClip(storeKey(short),blob);
+      if(ok){
+        const s=st(viewing.id);
+        if(short==='pass'){ s.pass=true; document.getElementById('passageRecState').innerHTML='<span class="done-mark">✓ 已朗读</span>'; document.getElementById('recPassage').textContent='🎤 重新朗读'; document.getElementById('playPass').classList.remove('hidden'); }
+        else{ const i=+short.slice(1); s.rec[i]=true; document.getElementById('recStateW'+i).innerHTML='<span class="done-mark">✓ 已录音</span>'; document.getElementById('playW'+i).classList.remove('hidden'); }
+        save(); updateFinish(); toast('已保存：'+(label||'朗读')+'（只存在这台设备上）');
+      }else{ toast('录音没能保存，请再录一次'); restoreRecBtn(short); }
+    };
+    rec.start(250); recStart=Date.now();
+    const btn=document.getElementById(short==='pass'?'recPassage':'recW'+short.slice(1));
+    if(btn)btn.innerHTML='<span class="rec-dot"></span> 停止录音';
+    const state=document.getElementById(short==='pass'?'passageRecState':'recStateW'+short.slice(1));
+    if(state)state.innerHTML='<span class="mini">正在录音…</span>';
+    recTimer=setInterval(()=>{ const sec=Math.floor((Date.now()-recStart)/1000); if(state)state.innerHTML='<span class="mini"><span class="rec-dot"></span> '+sec+' 秒，点停止</span>'; },1000);
+  }catch(e){ toast(recMsgFail(e)); }
+}
+function restoreRecBtn(short){
+  const btn=document.getElementById(short==='pass'?'recPassage':'recW'+short.slice(1));
+  if(btn)btn.textContent=short==='pass'?'🎤 重新朗读':'🎤 跟我读';
+}
+function stopRec(){ if(!rec)return; clearInterval(recTimer); try{ if(rec.state==='recording'&&rec.requestData) rec.requestData(); rec.stop(); }catch(e){} rec=null;
+  restoreRecBtn(recKey);
+}
+async function playClip(short){
+  const blob=await getClip(storeKey(short));
+  if(!blob||!blob.size){ toast('没有找到录音，请再录一次'); return; }
+  stopAudio();
+  const type=blob.type||'audio/mp4';
+  const typed=(blob.type?blob:new Blob([blob],{type:type}));
+  const url=URL.createObjectURL(typed);
+  const a=new Audio();
+  curAudio=a;
+  try{ a.setAttribute('playsinline',''); a.playsInline=true; }catch(e){}
+  a.preload='auto';
+  a.src=url;
+  a.onended=()=>{ try{URL.revokeObjectURL(url);}catch(e){} };
+  a.onerror=()=>{ try{URL.revokeObjectURL(url);}catch(e){} toast('录音没法播放，请再录一次'); };
+  const pr=a.play();
+  if(pr&&pr.catch)pr.catch(()=>{ try{URL.revokeObjectURL(url);}catch(e){} toast('录音没法播放，请再录一次'); });
+}
+
+/* 把旧版未带课时前缀的键，仅复制到 w1d1_*（不删旧数据）。 */
+async function migrateOldClips(){
+  try{
+    const shorts=['pass'];
+    for(let i=0;i<20;i++) shorts.push('w'+i);
+    for(const short of shorts){
+      const old=await getClip(short);
+      if(!old||!old.size) continue;
+      const neu='w1d1_'+short;
+      const exists=await getClip(neu);
+      if(!exists||!exists.size) await saveClip(neu, old);
+    }
+  }catch(e){}
+}
+async function verifyLessonClips(){
+  if(!viewing)return;
+  for(let i=0;i<viewing.words.length;i++){
+    if(!st(viewing.id).rec[i]) continue;
+    const blob=await getClip(storeKey('w'+i));
+    if(!blob||!blob.size){
+      const el=document.getElementById('recStateW'+i);
+      if(el) el.innerHTML='<span class="mini" style="color:#b45309">录音未保存，请再录一次</span>';
+      const pb=document.getElementById('playW'+i);
+      if(pb) pb.classList.add('hidden');
+    }
+  }
+  if(st(viewing.id).pass){
+    const blob=await getClip(storeKey('pass'));
+    if(!blob||!blob.size){
+      const el=document.getElementById('passageRecState');
+      if(el) el.innerHTML='<span class="mini" style="color:#b45309">录音未保存，请再录一次</span>';
+      const pb=document.getElementById('playPass');
+      if(pb) pb.classList.add('hidden');
+    }
+  }
+}
+
+/* 段落录音按钮 + 回放按钮注入 */
+document.getElementById('recPassage').insertAdjacentHTML('afterend',' <button class="btn sm hidden" id="playPass" onclick="playClip(\'pass\')">▶ 回放我的</button>');
+document.getElementById('recPassage').onclick=()=>toggleRec('pass','课本段落');
+document.getElementById('readPassage').onclick=readPassage;
+
+/* ================= 拼写检查 ================= */
+function checkSpell(i){
+  const inp=document.getElementById('spIn'+i), msg=document.getElementById('spMsg'+i);
+  if(!inp)return;
+  const ans=viewing.words[i].w.toLowerCase();
+  const val=inp.value.trim().toLowerCase().replace(/\s+/g,'');
+  const row=document.getElementById('spell-'+i);
+  if(val===ans){
+    row.classList.remove('err'); row.classList.add('ok');
+    msg.innerHTML='<span class="done-mark">✓ 正确</span>';
+    inp.disabled=true; document.getElementById('spBtn'+i).disabled=true;
+    const s=st(viewing.id); s.spell[i]=true; save(); updateFinish(); toast('拼写正确！');
+  }else{
+    row.classList.add('err');
+    const hint=ans[0]+' … '.repeat(0)+'（'+ans.length+' 个字母）';
+    msg.innerHTML='<span style="color:#d93025">首字母 '+ans[0]+'，共 '+ans.length+' 个字母，再试试</span>';
+    inp.focus();
+  }
+}
+
+/* ================= 完成打卡 ================= */
+function updateFinish(){
+  if(!viewing)return;
+  const d=viewing,s=st(d.id),n=d.words.length;
+  const a=s.rec.filter(Boolean).length, b=s.spell.filter(Boolean).length;
+  const ok=a>=n&&b>=n&&s.pass;
+  const box=document.getElementById('chkBox');
+  box.innerHTML=
+    '<span class="'+(a>=n?'chk ok':'chk')+'">'+(a>=n?'✓':'○')+' 单词跟读 '+a+'/'+n+'　</span>'+
+    '<span class="'+(b>=n?'chk ok':'chk')+'">'+(b>=n?'✓':'○')+' 拼写 '+b+'/'+n+'　</span>'+
+    '<span class="'+(s.pass?'chk ok':'chk')+'">'+(s.pass?'✓':'○')+' 段落朗读</span>';
+  const btn=document.getElementById('finishBtn');
+  btn.disabled=!ok&&s.done;
+  if(s.done){ btn.textContent='✓ 本次已完成'; btn.disabled=true; }
+  else { btn.textContent='完成本次打卡 ✓'; btn.disabled=!ok; }
+}
+document.getElementById('finishBtn').onclick=()=>{
+  if(!viewing)return; const s=st(viewing.id);
+  s.done=true; save();
+  toast('🎉 第 '+viewing.day+' 次打卡完成！');
+  renderOverview();
+  setTimeout(backToOverview,900);
+};
+function backToOverview(){ document.getElementById('detail').classList.add('hidden'); document.getElementById('overview').classList.remove('hidden'); renderOverview(); window.scrollTo({top:0,behavior:'smooth'}); }
+document.getElementById('backBtn').onclick=backToOverview;
+
+/* ================= 颜色开关 / 重置 ================= */
+let colorOn=true;
+document.getElementById('toggleColor').onclick=function(){
+  colorOn=!colorOn; document.body.classList.toggle('nocolor',!colorOn);
+  this.textContent=colorOn?'隐藏组合颜色（自测）':'显示组合颜色';
+};
+document.getElementById('resetBtn').onclick=()=>{
+  if(confirm('确定清空全部 12 次打卡进度（已完成/拼写勾选）吗？录音会留在这台设备上，不会被清掉。')){
+    localStorage.removeItem(LS); progress={}; renderOverview(); toast('进度已清空（录音仍保留）');
+  }
+};
+
+renderWeekTabs(); renderOverview();
+</script>
+</body>
+</html>

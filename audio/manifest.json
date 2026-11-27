@@ -1,0 +1,954 @@
+{
+  "W:sheep": {
+    "file": "4e146e608bdd.mp3",
+    "text": "sheep",
+    "type": "word"
+  },
+  "W:fish": {
+    "file": "f93c99de31f5.mp3",
+    "text": "fish",
+    "type": "word"
+  },
+  "W:fishing": {
+    "file": "452757a3dde9.mp3",
+    "text": "fishing",
+    "type": "word"
+  },
+  "W:chores": {
+    "file": "2f9ac0a95ac1.mp3",
+    "text": "chores",
+    "type": "word"
+  },
+  "W:chips": {
+    "file": "c2157087eac0.mp3",
+    "text": "chips",
+    "type": "word"
+  },
+  "W:catch": {
+    "file": "ce8d284afdf3.mp3",
+    "text": "catch",
+    "type": "word"
+  },
+  "W:watch": {
+    "file": "eed6129564a6.mp3",
+    "text": "watch",
+    "type": "word"
+  },
+  "W:rich": {
+    "file": "0d299eb868b2.mp3",
+    "text": "rich",
+    "type": "word"
+  },
+  "P:w1d1": {
+    "file": "842dd1c343c6.mp3",
+    "text": "This weekend, I'm going to go fishing. I can't wait to catch more fish than my dad! Today is a busy day! We're all going to do chores. You're going to wash the dishes. I'm going to clean the windows.",
+    "type": "pass"
+  },
+  "PH:/f/": {
+    "file": "5e121fa153a8.mp3",
+    "text": "carrier:four abs=0.240-0.355",
+    "type": "ph",
+    "quality": {
+      "dur": 0.115,
+      "rms": 0.0741,
+      "peak": 0.384,
+      "issues": []
+    }
+  },
+  "PH:/iː/": {
+    "file": "2eb2f043bd6b.mp3",
+    "text": "carrier:see abs=0.380-0.660",
+    "type": "ph",
+    "quality": {
+      "dur": 0.28,
+      "rms": 0.3196,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/k/": {
+    "file": "57047262a06e.mp3",
+    "text": "carrier:car abs=0.200-0.295",
+    "type": "ph",
+    "quality": {
+      "dur": 0.095,
+      "rms": 0.1408,
+      "peak": 0.784,
+      "issues": []
+    }
+  },
+  "PH:/p/": {
+    "file": "b9ef199948d4.mp3",
+    "text": "carrier:pea abs=0.200-0.265",
+    "type": "ph",
+    "quality": {
+      "dur": 0.065,
+      "rms": 0.0737,
+      "peak": 0.478,
+      "issues": []
+    }
+  },
+  "PH:/r/": {
+    "file": "7bb5948f6a08.mp3",
+    "text": "carrier:red abs=0.180-0.255",
+    "type": "ph",
+    "quality": {
+      "dur": 0.075,
+      "rms": 0.1859,
+      "peak": 0.556,
+      "issues": []
+    }
+  },
+  "PH:/s/": {
+    "file": "e79e1d9c9e2a.mp3",
+    "text": "carrier:see abs=0.200-0.355",
+    "type": "ph",
+    "quality": {
+      "dur": 0.155,
+      "rms": 0.1927,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/tʃ/": {
+    "file": "a516a7f4dbb8.mp3",
+    "text": "carrier:cheap abs=0.240-0.355",
+    "type": "ph",
+    "quality": {
+      "dur": 0.115,
+      "rms": 0.2074,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/w/": {
+    "file": "486251fc6f45.mp3",
+    "text": "carrier:we abs=0.220-0.285",
+    "type": "ph",
+    "quality": {
+      "dur": 0.065,
+      "rms": 0.2691,
+      "peak": 0.666,
+      "issues": []
+    }
+  },
+  "PH:/z/": {
+    "file": "202cd27d496b.mp3",
+    "text": "carrier:zoo abs=0.240-0.365",
+    "type": "ph",
+    "quality": {
+      "dur": 0.125,
+      "rms": 0.2379,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/æ/": {
+    "file": "378e2f457c4c.mp3",
+    "text": "carrier:cat abs=0.280-0.455",
+    "type": "ph",
+    "quality": {
+      "dur": 0.175,
+      "rms": 0.2608,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɒ/": {
+    "file": "3854446bccbd.mp3",
+    "text": "carrier:hot abs=0.280-0.435",
+    "type": "ph",
+    "quality": {
+      "dur": 0.155,
+      "rms": 0.2633,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɔː/": {
+    "file": "de010ef72a88.mp3",
+    "text": "carrier:or abs=0.260-0.600",
+    "type": "ph",
+    "quality": {
+      "dur": 0.34,
+      "rms": 0.2921,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɪ/": {
+    "file": "a58ff87a5df4.mp3",
+    "text": "carrier:sit abs=0.360-0.480",
+    "type": "ph",
+    "quality": {
+      "dur": 0.12,
+      "rms": 0.2798,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɪŋ/": {
+    "file": "d5e3db0541f7.mp3",
+    "text": "carrier:sing abs=0.340-0.640",
+    "type": "ph",
+    "quality": {
+      "dur": 0.3,
+      "rms": 0.244,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ʃ/": {
+    "file": "cacffa7df0ba.mp3",
+    "text": "carrier:she abs=0.200-0.345",
+    "type": "ph",
+    "quality": {
+      "dur": 0.145,
+      "rms": 0.1869,
+      "peak": 0.744,
+      "issues": []
+    }
+  },
+  "W:think": {
+    "file": "540e3616703a.mp3",
+    "text": "think",
+    "type": "word"
+  },
+  "W:thing": {
+    "file": "d1ea3f5434c3.mp3",
+    "text": "thing",
+    "type": "word"
+  },
+  "W:thank": {
+    "file": "b0b16370c1b1.mp3",
+    "text": "thank",
+    "type": "word"
+  },
+  "W:this": {
+    "file": "06449a4f68a2.mp3",
+    "text": "this",
+    "type": "word"
+  },
+  "W:those": {
+    "file": "7c08e6b450a6.mp3",
+    "text": "those",
+    "type": "word"
+  },
+  "W:what": {
+    "file": "f472f27bc0ff.mp3",
+    "text": "what",
+    "type": "word"
+  },
+  "W:when": {
+    "file": "113123fb5bb9.mp3",
+    "text": "when",
+    "type": "word"
+  },
+  "W:where": {
+    "file": "df3301b971e6.mp3",
+    "text": "where",
+    "type": "word"
+  },
+  "W:why": {
+    "file": "e5664f2e477b.mp3",
+    "text": "why",
+    "type": "word"
+  },
+  "W:king": {
+    "file": "6a79daa08914.mp3",
+    "text": "king",
+    "type": "word"
+  },
+  "W:strong": {
+    "file": "cb917609d5b9.mp3",
+    "text": "strong",
+    "type": "word"
+  },
+  "W:jogging": {
+    "file": "0bb50e8ef2a8.mp3",
+    "text": "jogging",
+    "type": "word"
+  },
+  "W:drink": {
+    "file": "fc53affb0d9f.mp3",
+    "text": "drink",
+    "type": "word"
+  },
+  "W:sock": {
+    "file": "1dbde7eed4a2.mp3",
+    "text": "sock",
+    "type": "word"
+  },
+  "W:back": {
+    "file": "1774402d2122.mp3",
+    "text": "back",
+    "type": "word"
+  },
+  "W:chick": {
+    "file": "c7688bac9972.mp3",
+    "text": "chick",
+    "type": "word"
+  },
+  "W:see": {
+    "file": "7efb0fffc1e4.mp3",
+    "text": "see",
+    "type": "word"
+  },
+  "W:sleep": {
+    "file": "3908341b3e7f.mp3",
+    "text": "sleep",
+    "type": "word"
+  },
+  "W:weekend": {
+    "file": "28b8bc7f93de.mp3",
+    "text": "weekend",
+    "type": "word"
+  },
+  "W:feel": {
+    "file": "780b00589934.mp3",
+    "text": "feel",
+    "type": "word"
+  },
+  "W:eat": {
+    "file": "d014aa4eea7d.mp3",
+    "text": "eat",
+    "type": "word"
+  },
+  "W:meal": {
+    "file": "fc733e134a09.mp3",
+    "text": "meal",
+    "type": "word"
+  },
+  "W:clean": {
+    "file": "8eda2df75580.mp3",
+    "text": "clean",
+    "type": "word"
+  },
+  "W:healthy": {
+    "file": "42ff35c9dd48.mp3",
+    "text": "healthy",
+    "type": "word"
+  },
+  "W:rain": {
+    "file": "fb7c9907fbff.mp3",
+    "text": "rain",
+    "type": "word"
+  },
+  "W:train": {
+    "file": "55b353c8c4a7.mp3",
+    "text": "train",
+    "type": "word"
+  },
+  "W:wait": {
+    "file": "46c5ec960d5b.mp3",
+    "text": "wait",
+    "type": "word"
+  },
+  "W:main": {
+    "file": "7053beb1add9.mp3",
+    "text": "main",
+    "type": "word"
+  },
+  "W:play": {
+    "file": "209cf1672689.mp3",
+    "text": "play",
+    "type": "word"
+  },
+  "W:stay": {
+    "file": "fae057ba933c.mp3",
+    "text": "stay",
+    "type": "word"
+  },
+  "W:day": {
+    "file": "5a6442c9c763.mp3",
+    "text": "day",
+    "type": "word"
+  },
+  "W:away": {
+    "file": "e9c89be5784c.mp3",
+    "text": "away",
+    "type": "word"
+  },
+  "W:food": {
+    "file": "fa817e418282.mp3",
+    "text": "food",
+    "type": "word"
+  },
+  "W:moon": {
+    "file": "26db76b71d34.mp3",
+    "text": "moon",
+    "type": "word"
+  },
+  "W:look": {
+    "file": "2bc9ea83ae9a.mp3",
+    "text": "look",
+    "type": "word"
+  },
+  "W:book": {
+    "file": "da7680087ba2.mp3",
+    "text": "book",
+    "type": "word"
+  },
+  "W:house": {
+    "file": "d59964300e9a.mp3",
+    "text": "house",
+    "type": "word"
+  },
+  "W:about": {
+    "file": "f30fb4817cba.mp3",
+    "text": "about",
+    "type": "word"
+  },
+  "W:slow": {
+    "file": "d3f7ba86d7e7.mp3",
+    "text": "slow",
+    "type": "word"
+  },
+  "W:down": {
+    "file": "5fde79f79121.mp3",
+    "text": "down",
+    "type": "word"
+  },
+  "W:flower": {
+    "file": "2e7adb492ff6.mp3",
+    "text": "flower",
+    "type": "word"
+  },
+  "W:car": {
+    "file": "271735cb8f4b.mp3",
+    "text": "car",
+    "type": "word"
+  },
+  "W:hard": {
+    "file": "645a2ca1e0dd.mp3",
+    "text": "hard",
+    "type": "word"
+  },
+  "W:park": {
+    "file": "f49b27df7612.mp3",
+    "text": "park",
+    "type": "word"
+  },
+  "W:for": {
+    "file": "9a21e471b8a4.mp3",
+    "text": "for",
+    "type": "word"
+  },
+  "W:morning": {
+    "file": "df2c07853083.mp3",
+    "text": "morning",
+    "type": "word"
+  },
+  "W:north": {
+    "file": "a31b7a338051.mp3",
+    "text": "north",
+    "type": "word"
+  },
+  "W:short": {
+    "file": "981104aca650.mp3",
+    "text": "short",
+    "type": "word"
+  },
+  "W:more": {
+    "file": "bad4c6322d32.mp3",
+    "text": "more",
+    "type": "word"
+  },
+  "W:her": {
+    "file": "7705ae748dcb.mp3",
+    "text": "her",
+    "type": "word"
+  },
+  "W:bird": {
+    "file": "e1ffbcaee2d3.mp3",
+    "text": "bird",
+    "type": "word"
+  },
+  "W:girl": {
+    "file": "a38ada8e08bf.mp3",
+    "text": "girl",
+    "type": "word"
+  },
+  "W:nurse": {
+    "file": "584760345449.mp3",
+    "text": "nurse",
+    "type": "word"
+  },
+  "W:hurt": {
+    "file": "06d880082dba.mp3",
+    "text": "hurt",
+    "type": "word"
+  },
+  "W:turn": {
+    "file": "9b61dc64537f.mp3",
+    "text": "turn",
+    "type": "word"
+  },
+  "W:person": {
+    "file": "affb3f8156e4.mp3",
+    "text": "person",
+    "type": "word"
+  },
+  "W:water": {
+    "file": "e4b6d2228a0c.mp3",
+    "text": "water",
+    "type": "word"
+  },
+  "W:teacher": {
+    "file": "163c0bcf4079.mp3",
+    "text": "teacher",
+    "type": "word"
+  },
+  "W:high": {
+    "file": "b4bb41f2bc4e.mp3",
+    "text": "high",
+    "type": "word"
+  },
+  "W:night": {
+    "file": "8aded88a8778.mp3",
+    "text": "night",
+    "type": "word"
+  },
+  "W:air": {
+    "file": "61d5e59c9fdf.mp3",
+    "text": "air",
+    "type": "word"
+  },
+  "W:chair": {
+    "file": "e6aa603ef5cd.mp3",
+    "text": "chair",
+    "type": "word"
+  },
+  "W:near": {
+    "file": "ddad4a99c5b8.mp3",
+    "text": "near",
+    "type": "word"
+  },
+  "W:hear": {
+    "file": "a412eb2bc796.mp3",
+    "text": "hear",
+    "type": "word"
+  },
+  "W:there": {
+    "file": "af4ac7adfe5d.mp3",
+    "text": "there",
+    "type": "word"
+  },
+  "W:chicken": {
+    "file": "b334232a569c.mp3",
+    "text": "chicken",
+    "type": "word"
+  },
+  "W:mountain": {
+    "file": "dd9e5e945d16.mp3",
+    "text": "mountain",
+    "type": "word"
+  },
+  "W:natural": {
+    "file": "a967368d1fb0.mp3",
+    "text": "natural",
+    "type": "word"
+  },
+  "W:earth": {
+    "file": "62c0f01fe543.mp3",
+    "text": "earth",
+    "type": "word"
+  },
+  "W:celebrate": {
+    "file": "3c6df39528a8.mp3",
+    "text": "celebrate",
+    "type": "word"
+  },
+  "W:excited": {
+    "file": "79f0d2f15515.mp3",
+    "text": "excited",
+    "type": "word"
+  },
+  "W:relaxed": {
+    "file": "a08610afbc8e.mp3",
+    "text": "relaxed",
+    "type": "word"
+  },
+  "W:famous": {
+    "file": "36710b61b5d7.mp3",
+    "text": "famous",
+    "type": "word"
+  },
+  "W:together": {
+    "file": "3958de1d187b.mp3",
+    "text": "together",
+    "type": "word"
+  },
+  "W:imagine": {
+    "file": "53b2d09f714e.mp3",
+    "text": "imagine",
+    "type": "word"
+  },
+  "P:w1d2": {
+    "file": "47009e405fd1.mp3",
+    "text": "How much water do you drink every day, Tingting? What food is healthy? Where shall we go for the holiday? When will we get there? I think this is a good thing.",
+    "type": "pass"
+  },
+  "P:w1d3": {
+    "file": "43d498dd2dac.mp3",
+    "text": "I'm going to go jogging with my family. I'm strong and healthy. I drink a lot of water every day. Thank you! Look at my sock — it's a chick on it. A living thing can grow and change.",
+    "type": "pass"
+  },
+  "P:w2d1": {
+    "file": "6b1d18d110f4.mp3",
+    "text": "This weekend, I'm going to clean the windows. We eat too much junk food! We must eat less. I feel healthy and strong. We'll have a big meal together.",
+    "type": "pass"
+  },
+  "P:w2d2": {
+    "file": "50e4f12249f1.mp3",
+    "text": "How will we get there? We'll take the high-speed train. We'll stay in a cave house! It sounds great. I can't wait to go! I'm going to play with my friends.",
+    "type": "pass"
+  },
+  "P:w2d3": {
+    "file": "bf6b676dd879.mp3",
+    "text": "How much water do you drink every day? Look at the house and the flowers. Slow music may make us feel relaxed. I want to tell you about my weekend.",
+    "type": "pass"
+  },
+  "P:w3d1": {
+    "file": "fc07c7d9c13f.mp3",
+    "text": "The UK is in the northwest of Europe. We must get up early on Sunday morning. I want to catch more fish than my dad. It is a short walk to the park.",
+    "type": "pass"
+  },
+  "P:w3d2": {
+    "file": "5dd07bd1a08a.mp3",
+    "text": "Drink a lot of water. Don't hurt the Earth. Turn off the light. One person can make a difference. The same music can make one person feel happy and another unhappy.",
+    "type": "pass"
+  },
+  "P:w3d3": {
+    "file": "a40e39a8c4a4.mp3",
+    "text": "Living things need air, food and water. We will take the high-speed train. Where shall we go? The park is near my house. I can hear the birds at night.",
+    "type": "pass"
+  },
+  "P:w4d1": {
+    "file": "ab5cc9b9a06c.mp3",
+    "text": "I think I'm strong and healthy. Where shall we go? We'll take the train. I can't wait to catch more fish! Don't forget your socks.",
+    "type": "pass"
+  },
+  "P:w4d2": {
+    "file": "bf6d0526fb88.mp3",
+    "text": "At the weekend, I eat healthy food and drink water. I play in the park in the morning. We will take the high-speed train. Some music is fast, and some is slow.",
+    "type": "pass"
+  },
+  "P:w4d3": {
+    "file": "97267432ddfe.mp3",
+    "text": "The Earth gives us important things. We call these things natural resources. We should take care of the Earth. We should recycle. Don't throw rubbish everywhere. People around the world enjoy music. Slow music may make us feel relaxed, and fast music may make us feel excited.",
+    "type": "pass"
+  },
+  "PH:/aɪ/": {
+    "file": "77848e3ec189.mp3",
+    "text": "carrier:eye abs=0.220-0.560",
+    "type": "ph",
+    "quality": {
+      "dur": 0.34,
+      "rms": 0.2185,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/aʊ/": {
+    "file": "1231b192e7cd.mp3",
+    "text": "carrier:how abs=0.300-0.600",
+    "type": "ph",
+    "quality": {
+      "dur": 0.3,
+      "rms": 0.212,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/b/": {
+    "file": "c48a4437a184.mp3",
+    "text": "carrier:bee abs=0.200-0.270",
+    "type": "ph",
+    "quality": {
+      "dur": 0.07,
+      "rms": 0.2651,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/d/": {
+    "file": "4058bab9609a.mp3",
+    "text": "carrier:dee abs=0.240-0.305",
+    "type": "ph",
+    "quality": {
+      "dur": 0.065,
+      "rms": 0.2798,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/dʒ/": {
+    "file": "fdd4daef3ac1.mp3",
+    "text": "carrier:jaw abs=0.240-0.320",
+    "type": "ph",
+    "quality": {
+      "dur": 0.08,
+      "rms": 0.1994,
+      "peak": 0.884,
+      "issues": []
+    }
+  },
+  "PH:/e/": {
+    "file": "51125a52bebc.mp3",
+    "text": "carrier:ten abs=0.300-0.500",
+    "type": "ph",
+    "quality": {
+      "dur": 0.2,
+      "rms": 0.3025,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/eə/": {
+    "file": "f23748bd56b6.mp3",
+    "text": "carrier:air abs=0.220-0.540",
+    "type": "ph",
+    "quality": {
+      "dur": 0.32,
+      "rms": 0.2043,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/eɪ/": {
+    "file": "be477cd9fdda.mp3",
+    "text": "carrier:day abs=0.300-0.640",
+    "type": "ph",
+    "quality": {
+      "dur": 0.34,
+      "rms": 0.2188,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/h/": {
+    "file": "ea1ed91531aa.mp3",
+    "text": "carrier:he abs=0.220-0.275 (breathy; slight vowel risk)",
+    "type": "ph",
+    "quality": {
+      "dur": 0.055,
+      "rms": 0.0666,
+      "peak": 0.279,
+      "issues": [
+        "too short 0.055s"
+      ]
+    }
+  },
+  "PH:/i/": {
+    "file": "f1ec654fba82.mp3",
+    "text": "carrier:happy abs=0.520-0.680",
+    "type": "ph",
+    "quality": {
+      "dur": 0.16,
+      "rms": 0.2994,
+      "peak": 0.893,
+      "issues": []
+    }
+  },
+  "PH:/ks/": {
+    "file": "c32cad4b7924.mp3",
+    "text": "carrier:box abs=0.520-0.760",
+    "type": "ph",
+    "quality": {
+      "dur": 0.24,
+      "rms": 0.0773,
+      "peak": 0.423,
+      "issues": []
+    }
+  },
+  "PH:/l/": {
+    "file": "21496d2db023.mp3",
+    "text": "carrier:lee abs=0.200-0.280",
+    "type": "ph",
+    "quality": {
+      "dur": 0.08,
+      "rms": 0.3439,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/m/": {
+    "file": "af014a645f59.mp3",
+    "text": "carrier:me abs=0.200-0.280",
+    "type": "ph",
+    "quality": {
+      "dur": 0.08,
+      "rms": 0.3839,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/n/": {
+    "file": "9fa77b1ac8fd.mp3",
+    "text": "carrier:knee abs=0.200-0.280",
+    "type": "ph",
+    "quality": {
+      "dur": 0.08,
+      "rms": 0.3707,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/t/": {
+    "file": "d5936d070d0c.mp3",
+    "text": "carrier:tea abs=0.200-0.280",
+    "type": "ph",
+    "quality": {
+      "dur": 0.08,
+      "rms": 0.1758,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/uː/": {
+    "file": "f71e50eb4408.mp3",
+    "text": "carrier:too abs=0.320-0.640",
+    "type": "ph",
+    "quality": {
+      "dur": 0.32,
+      "rms": 0.2934,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ð/": {
+    "file": "1ab6302629b7.mp3",
+    "text": "carrier:thee abs=0.220-0.270 (short; slight vowel risk)",
+    "type": "ph",
+    "quality": {
+      "dur": 0.05,
+      "rms": 0.0643,
+      "peak": 0.275,
+      "issues": [
+        "too short 0.050s"
+      ]
+    }
+  },
+  "PH:/ŋ/": {
+    "file": "1b0e2eb35a7e.mp3",
+    "text": "carrier:sing abs=0.520-0.660",
+    "type": "ph",
+    "quality": {
+      "dur": 0.14,
+      "rms": 0.1069,
+      "peak": 0.308,
+      "issues": []
+    }
+  },
+  "PH:/ŋk/": {
+    "file": "ee5b4c7f8c85.mp3",
+    "text": "carrier:sing coda /ŋ/ 0.52-0.62 + car /k/, 8ms join (Sonia unreleases final k)",
+    "type": "ph",
+    "quality": {
+      "dur": 0.188,
+      "rms": 0.1407,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɑː/": {
+    "file": "4133b9e0e132.mp3",
+    "text": "carrier:are abs=0.220-0.560",
+    "type": "ph",
+    "quality": {
+      "dur": 0.34,
+      "rms": 0.2283,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ə/": {
+    "file": "9a7a210286c0.mp3",
+    "text": "carrier:about abs=0.200-0.300",
+    "type": "ph",
+    "quality": {
+      "dur": 0.1,
+      "rms": 0.2529,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/əs/": {
+    "file": "90f9214f04f0.mp3",
+    "text": "carrier:famous abs=0.620-0.960",
+    "type": "ph",
+    "quality": {
+      "dur": 0.34,
+      "rms": 0.1639,
+      "peak": 0.696,
+      "issues": []
+    }
+  },
+  "PH:/əʊ/": {
+    "file": "a7612aac85b8.mp3",
+    "text": "carrier:go abs=0.320-0.640",
+    "type": "ph",
+    "quality": {
+      "dur": 0.32,
+      "rms": 0.2363,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɜː/": {
+    "file": "48f597a5a23d.mp3",
+    "text": "carrier:her abs=0.320-0.580",
+    "type": "ph",
+    "quality": {
+      "dur": 0.26,
+      "rms": 0.2318,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɡ/": {
+    "file": "ffbad1e4bc49.mp3",
+    "text": "carrier:go abs=0.240-0.305",
+    "type": "ph",
+    "quality": {
+      "dur": 0.065,
+      "rms": 0.2167,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ɪə/": {
+    "file": "1b7b6e66f5c0.mp3",
+    "text": "carrier:ear abs=0.220-0.540",
+    "type": "ph",
+    "quality": {
+      "dur": 0.32,
+      "rms": 0.2812,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/ʊ/": {
+    "file": "03081fabf7ff.mp3",
+    "text": "carrier:look abs=0.280-0.400",
+    "type": "ph",
+    "quality": {
+      "dur": 0.12,
+      "rms": 0.3008,
+      "peak": 0.9,
+      "issues": []
+    }
+  },
+  "PH:/θ/": {
+    "file": "62f0c1184d29.mp3",
+    "text": "carrier:thin abs=0.240-0.335 (naturally quiet; gain raised)",
+    "type": "ph",
+    "quality": {
+      "dur": 0.095,
+      "rms": 0.11,
+      "peak": 0.448,
+      "issues": []
+    }
+  }
+}
